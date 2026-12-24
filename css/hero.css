@@ -363,3 +363,25 @@
     font-size: .8rem;
   }
 }
+
+.hero-copy {
+  max-width: 65ch;
+  margin: 1.5rem auto;
+  padding: 0 1.25rem;
+  text-align: center;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.hero-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 4px;
+  background: var(--black);
+}
+
+.hero-photos img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}

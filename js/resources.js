@@ -301,11 +301,11 @@
     if (!matches.length) {
       var empty = document.createElement("p");
       empty.className = "help-search-empty";
-      empty.innerHTML =
-        "Nothing in the guides matches that. " +
-        '<a href="mailto:hello@admitone.studio?subject=' +
-        encodeURIComponent("Help center question: " + query) +
-        '">Ask us directly</a> and we’ll answer.';
+      const ask = document.createElement("a");
+      ask.href = document.querySelector(".footer-email").href +
+        "?subject=" + encodeURIComponent("Help center question: " + query);
+      ask.textContent = "Ask us directly";
+      empty.append("Nothing in the guides matches that. ", ask, " and we’ll answer.");
       panel.appendChild(empty);
     } else {
       var lastGroup = null;

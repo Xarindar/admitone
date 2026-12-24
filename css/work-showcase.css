@@ -381,15 +381,8 @@ html:has(.case-study-dialog[open]) {
 }
 
 .jazzr-examples figure { margin: 0; }
-.jazzr-examples .jazzr-screen { aspect-ratio: 1.77; }
-.jazzr-examples img,
-.jazzr-delivery .jazzr-screen img {
-  width: 101.45%;
-}
-
-#route-booking img,
-#route-session img { height: 100%; object-fit: cover; object-position: top; }
-#route-gallery img { height: 100%; object-fit: cover; object-position: bottom; }
+.jazzr-examples img { width: 100%; height: auto; }
+.jazzr-delivery .jazzr-screen img { width: 101.45%; }
 
 .jazzr-examples figcaption {
   margin-top: 22px;

@@ -10,7 +10,28 @@
   --line: rgba(26, 23, 16, 0.14);
   --line-strong: rgba(26, 23, 16, 0.26);
   --shadow: 0 18px 44px rgba(26, 23, 16, 0.14);
+  --paper-shadow: 0 2px 4px rgb(50 32 13 / 8%), 0 14px 30px -12px rgb(50 32 13 / 22%);
+  --ticket-shadow: drop-shadow(0 2px 2px rgb(44 30 8 / 9%)) drop-shadow(0 12px 16px rgb(44 30 8 / 12%));
   --radius: 8px;
+
+  /* Ticket buttons. The surface and label colors are always paired. */
+  --button-ink: var(--black);
+  --button-paper: var(--paper);
+  --button-red: var(--red);
+  --button-gold: #dfad43;
+  --button-height: 46px;
+  --button-height-compact: 44px;
+  --button-padding: 20px;
+  --button-padding-compact: 14px;
+  --button-font-size: .95rem;
+  --button-font-size-compact: .875rem;
+  --button-weight: 800;
+  --button-notch: 5px;
+  --button-shadow: drop-shadow(0 1px 1px rgb(38 24 9 / 18%)) drop-shadow(0 3px 3px rgb(38 24 9 / 9%));
+  --button-edge: inset 0 1px rgb(255 255 255 / 18%), inset 0 -2px rgb(45 22 6 / 16%);
+  --button-focus: 0 0 0 2px var(--paper), 0 0 0 4px var(--black);
+  --button-duration: 140ms;
+
   --marquee-bulb-lit: #ffe7b4;
   --marquee-bulb-hot: #fff8dc;
   --marquee-bulb-lit-soft: rgba(255, 231, 180, 0.82);

@@ -182,10 +182,6 @@
   border-top: 1px solid var(--line);
 }
 
-.help-section-label .eyebrow {
-  color: var(--red);
-}
-
 .help-section-label h2 {
   margin: 0 0 12px;
   max-width: none;
@@ -206,7 +202,8 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line);
+  box-shadow: var(--paper-shadow);
   border-radius: var(--radius);
   background: var(--paper);
   overflow: hidden;
@@ -322,18 +319,11 @@ a.guide-row:focus-visible .guide-row-no {
 }
 
 .guide-row-go {
-  color: var(--red);
-  font-size: 0.88rem;
-  font-weight: 800;
   white-space: nowrap;
 }
 
-a.guide-row:hover .guide-row-go,
 a.guide-row:focus-visible .guide-row-go {
-  text-decoration: underline;
-  text-decoration-color: var(--gold);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.18em;
+  box-shadow: var(--button-focus);
 }
 
 .guide-row.is-pending .guide-row-no {
@@ -430,9 +420,7 @@ a.guide-row:focus-visible .guide-row-go {
   padding: 30px;
   border: 1px solid var(--black);
   border-radius: var(--radius);
-  background:
-    radial-gradient(120% 160% at 100% 0%, rgba(200, 149, 42, 0.22), transparent 55%),
-    var(--black);
+  background: var(--black);
   color: var(--warm);
 }
 
@@ -461,9 +449,7 @@ a.guide-row:focus-visible .guide-row-go {
   display: flex;
   min-height: 170px;
   border: 1px solid rgba(251, 247, 238, 0.2);
-  border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: var(--shadow);
 }
 
 .help-tool-preview span {

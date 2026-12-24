@@ -1,4 +1,11 @@
-/* Hero marquee panel and the scrolling client logo rail. */
+@font-face {
+  font-family: "Oswald";
+  src: url("../assets/marquee/oswald-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* Hero marquee panel and client filmstrip. */
 
 .hero-shell {
   width: 100%;
@@ -8,9 +15,8 @@
 
 .hero-panel {
   position: relative;
-  min-height: min(700px, calc(100vh - 22px));
+  min-height: clamp(560px, calc(100vh - 22px), 700px);
   overflow: hidden;
-  border-radius: var(--radius);
   background: var(--black);
   color: var(--warm);
   border: 1px solid rgba(26, 23, 16, 0.22);
@@ -27,14 +33,9 @@
 }
 
 .hero-marquee {
-  --bulb-size: clamp(4px, 0.7vw, 6px);
-  --bulb-gap: clamp(22px, 3vw, 30px);
-  --bulb-inset: clamp(12px, 1.8vw, 18px);
-  --marquee-bulb-rail: radial-gradient(
-    circle,
-    var(--marquee-bulb-lit) 0 var(--bulb-size),
-    var(--marquee-bulb-clear) calc(var(--bulb-size) + 0.7px)
-  );
+  --frame: clamp(22px, 4vw, 42px);
+  --bulb-size: clamp(11px, 1.5vw, 16px);
+  --bulb-inset: calc((var(--frame) - var(--bulb-size)) / 2);
   position: absolute;
   inset: 88px 26px 26px;
   z-index: 4;
@@ -42,7 +43,7 @@
   border-radius: var(--radius);
   display: grid;
   place-items: stretch;
-  padding: clamp(26px, 4vw, 42px);
+  padding: var(--frame);
   background: var(--black);
   box-shadow:
     inset 0 0 0 1px rgba(200, 149, 42, 0.4),
@@ -54,38 +55,48 @@
   container-type: size;
 }
 
-.hero-marquee::before,
-.hero-marquee::after {
-  content: "";
+.bulb-strip {
   position: absolute;
-  z-index: 2;
-  pointer-events: none;
-  filter: drop-shadow(0 0 4px var(--marquee-bulb-glow-soft));
-}
-
-/* Split rails keep the corner bulbs from stacking or clipping. */
-.hero-marquee::before {
   inset: var(--bulb-inset);
-  background-image:
-    var(--marquee-bulb-rail),
-    var(--marquee-bulb-rail);
-  background-repeat: space no-repeat, space no-repeat;
-  background-position: left top, left bottom;
-  background-size:
-    var(--bulb-gap) calc(var(--bulb-size) * 2),
-    var(--bulb-gap) calc(var(--bulb-size) * 2);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
 }
 
-.hero-marquee::after {
-  inset: calc(var(--bulb-inset) + (var(--bulb-gap) * 0.7)) var(--bulb-inset);
-  background-image:
-    var(--marquee-bulb-rail),
-    var(--marquee-bulb-rail);
-  background-repeat: no-repeat space, no-repeat space;
-  background-position: left top, right top;
-  background-size:
-    calc(var(--bulb-size) * 2) var(--bulb-gap),
-    calc(var(--bulb-size) * 2) var(--bulb-gap);
+.bulb-strip-top,
+.bulb-strip-bottom {
+  height: var(--bulb-size);
+}
+
+.bulb-strip-bottom {
+  top: auto;
+}
+
+.bulb-strip-left,
+.bulb-strip-right {
+  flex-direction: column;
+  width: var(--bulb-size);
+}
+
+.bulb-strip-right {
+  left: auto;
+}
+
+/* Reserve the corner positions already filled by the horizontal strips. */
+.bulb-strip-left::before,
+.bulb-strip-left::after,
+.bulb-strip-right::before,
+.bulb-strip-right::after {
+  content: "";
+  flex: 0 0 var(--bulb-size);
+}
+
+.marquee-bulb {
+  flex: none;
+  width: var(--bulb-size);
+  height: var(--bulb-size);
+  background: url("../assets/marquee/bulb.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 4px var(--marquee-bulb-glow-soft));
 }
 
 /* The reader board itself — a cream sign face slotted with horizontal rails.
@@ -176,58 +187,24 @@
   min-height: 0;
 }
 
-/* Plastic letters: solid glossy faces slotted onto the rails (no shadow).
-   Real font metrics (measured from Bricolage Grotesque 800) drive the seat:
-     --cap-ratio: cap-height / em = 0.66 (so cap-height = font-size * 0.66).
-     --cap-span:  rails the capitals should fill (2 = a full two-row slot).
-   Size is the SMALLER of "caps fill --cap-span rails" and "text fills the
-   board width" (14.3cqw ~= the headline's longest line). The width clamp keeps
-   the long headline from overflowing; the rail clamp keeps it from exceeding
-   two rows. text-box-trim then trims the box to the true cap-top and alphabetic
-   baseline, so the box edges ARE the letter edges: baseline seats in the lower
-   rail groove and the cap-top meets the upper rail — no magic nudge. */
+/* Oswald's capitals occupy 81% of the em. Fit two rail spaces, with a
+   width limit for narrow boards, and seat the cap baseline on the track. */
 .marquee-line-text {
-  --cap-ratio: 0.66;
-  --cap-span: 2;
-  position: relative;
-  z-index: 1;
-  display: inline-block;
-  font-size: min(calc(var(--rail-gap) * var(--cap-span) / var(--cap-ratio)), 14.3cqw);
+  font-family: "Oswald", var(--sans);
+  font-weight: 600;
+  font-size: min(calc(var(--rail-gap) * 2 / .81), 14.4cqw);
+  letter-spacing: .105em;
+  padding-left: .105em;
+  word-spacing: .12em;
+  color: var(--black);
+  white-space: nowrap;
   line-height: 1;
-  letter-spacing: 0.012em;
-  color: #181410;
-  background-image: linear-gradient(177deg, #453d31 0%, #1d1a12 50%, #060503 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-box-trim: trim-both;
-  text-box-edge: cap alphabetic;
   text-box: trim-both cap alphabetic;
 }
 
-.marquee-line-text--punctuated {
-  padding-right: 0.13em;
-}
-
-.marquee-comma {
-  position: absolute;
-  right: 0;
-  bottom: -0.23em;
-  display: block;
-  line-height: 1;
-  color: #181410;
-  background-image: linear-gradient(177deg, #453d31 0%, #1d1a12 50%, #060503 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Fallback for engines without text-box-trim: with line-height 1 and this
-   font's ascent/descent (930/-270 per 1000), the baseline sits 0.17em above
-   the line-box bottom, so nudging down 0.17em drops it onto the lower rail. */
-@supports not (text-box-edge: cap alphabetic) {
+@supports not (text-box: trim-both cap alphabetic) {
   .marquee-line-text {
-    transform: translateY(0.17em);
+    transform: translateY(.06em);
   }
 }
 
@@ -237,143 +214,79 @@
   margin: 0;
 }
 
-/* Client logo rail (filmstrip marquee) */
+/* Featured credit between the filmstrip perforations. */
 .logo-rail {
-  position: relative;
-  margin-top: 18px;
-  padding: 0;
-  border-block: 2px solid var(--black);
-  background:
-    linear-gradient(90deg, rgba(200, 149, 42, 0.18), transparent 20%, transparent 80%, rgba(184, 35, 26, 0.2)),
-    var(--black);
-  overflow: hidden;
-}
-
-.logo-rail-track {
-  position: relative;
-  display: flex;
-  width: max-content;
-  padding: 16px 0;
+  padding: 18px 0;
   background: var(--black);
-  animation: filmstrip-scroll 28s linear infinite;
-  will-change: transform;
-}
-
-.logo-rail-track::before,
-.logo-rail-track::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  z-index: 2;
-  height: 10px;
-  background-image: radial-gradient(circle, var(--warm) 0 3px, transparent 3.4px);
-  background-position: 0 50%;
-  background-size: 28px 10px;
-  opacity: 0.86;
-  pointer-events: none;
-}
-
-.logo-rail-track::before {
-  top: 4px;
-}
-
-.logo-rail-track::after {
-  bottom: 4px;
-}
-
-.logo-rail-set {
-  display: flex;
-  flex: 0 0 auto;
-}
-
-.logo-rail span {
   position: relative;
-  flex: 0 0 clamp(156px, 18vw, 226px);
-  min-height: 70px;
-  display: grid;
-  place-items: center;
-  padding: 0 20px;
-  border-inline: 2px solid var(--black);
-  background: var(--paper);
-  color: rgba(26, 23, 16, 0.58);
-  font-family: var(--serif);
-  font-size: 0.92rem;
-  font-weight: 800;
-  text-align: center;
-  white-space: nowrap;
+  box-shadow: 0 5px 12px rgb(26 23 16 / 12%);
 }
 
-.logo-rail span::before {
+.logo-rail::before,
+.logo-rail::after {
   content: "";
   position: absolute;
-  inset: 9px 8px;
-  border: 1px solid rgba(26, 23, 16, 0.16);
-  pointer-events: none;
+  inset-inline: 0;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, var(--warm) 0 10px, transparent 10px 24px) center / 24px 100%;
 }
 
-/* Static, centered filmstrip: three real client frames */
-.logo-rail-static .logo-rail-track {
-  width: 100%;
-  justify-content: center;
-  animation: none;
-}
+.logo-rail::before { top: 4px; }
+.logo-rail::after { bottom: 4px; }
 
 .logo-cell {
-  flex: 0 0 clamp(180px, 24vw, 260px);
-  min-height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 36px);
+  background: var(--paper);
+  padding: 16px;
+  box-shadow: inset 0 1px 6px rgb(26 23 16 / 13%);
 }
 
-.client-logo {
-  max-height: 60px;
-  max-width: 168px;
-  width: auto;
-  object-fit: contain;
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("../assets/logos/DMSerifDisplay-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
 }
 
-.client-logo--hive {
-  max-height: 58px;
-  max-width: 96px;
-}
-
-.logo-cell--script .client-wordmark {
-  font-family: "Great Vibes", "Fraunces", cursive;
-  font-size: clamp(1.55rem, 3.4vw, 2.15rem);
-  line-height: 1;
-  color: var(--black);
+.jazzr-wordmark {
+  font: 400 clamp(1.35rem, 3.6vw, 2.125rem)/1 "DM Serif Display", "Times New Roman", serif;
   white-space: nowrap;
 }
 
-@media (max-width: 620px) {
-  .logo-rail-static .logo-rail-track {
-    overflow-x: auto;
-    justify-content: flex-start;
-  }
+.logo-cell span:first-child {
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  font-size: .72rem;
+  font-weight: 800;
+  color: var(--red);
 }
 
-@keyframes filmstrip-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: translate3d(-33.333333%, 0, 0);
-  }
+.logo-cell:focus-visible {
+  outline-offset: -4px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .logo-rail {
-    overflow-x: auto;
+.logo-cell:hover {
+  background: var(--paper-2);
+}
+
+@media (max-width: 480px) {
+  .logo-cell {
+    gap: 10px;
+    padding-inline: 8px;
   }
 
-  .logo-rail-track {
-    animation: none;
+  .logo-cell span:first-child {
+    max-width: 8ch;
+    font-size: .65rem;
   }
 }
 
 @media (max-width: 980px) {
   .hero-panel {
-    min-height: min(720px, calc(100vh - 18px));
+    min-height: clamp(540px, calc(100vh - 18px), 720px);
   }
 }
 
@@ -388,8 +301,8 @@
 
   .hero-marquee {
     inset: 82px 14px 16px;
-    padding: clamp(20px, 5vw, 30px);
-    --bulb-inset: 12px;
+    --frame: clamp(22px, 5vw, 30px);
+    --bulb-size: 12px;
   }
 
   .marquee-sign {
@@ -400,20 +313,6 @@
     font-size: 0.78rem;
   }
 
-  .logo-rail {
-    margin-top: 12px;
-  }
-
-  .logo-rail-track {
-    padding: 14px 0;
-  }
-
-  .logo-rail span {
-    flex-basis: 148px;
-    min-height: 62px;
-    padding: 0 14px;
-    font-size: 0.82rem;
-  }
 }
 
 @media (max-width: 520px) {
@@ -427,9 +326,8 @@
   }
 
   .hero-marquee {
-    padding: clamp(16px, 5vw, 24px);
-    --bulb-inset: 10px;
-    --bulb-gap: 22px;
+    --frame: clamp(19px, 5vw, 24px);
+    --bulb-size: 10px;
   }
 
   .marquee-sign {
@@ -444,10 +342,24 @@
     width: min(250px, 100%);
     font-size: 0.72rem;
   }
+
+  .marquee-sign .button {
+    min-width: 0;
+    padding-inline: clamp(8px, 3vw, 14px);
+  }
 }
 
-@media (max-width: 430px) {
-  .hero-panel {
-    min-height: clamp(500px, calc(100vh - 14px), 590px);
+/* On tall boards the width-limited letters leave a free track above each line. */
+@container (max-aspect-ratio: 9/10) {
+  .marquee-headline {
+    gap: 0;
+    margin-bottom: calc(2 * var(--rail-gap));
+  }
+}
+
+@media (max-width: 350px) {
+  .marquee-sign .button {
+    padding-inline: 7px;
+    font-size: .8rem;
   }
 }

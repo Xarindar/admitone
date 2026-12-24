@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 116" fill="#1a1710">
+  <defs>
+    <pattern id="shade" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path d="M0 0V3" stroke="#1a1710" stroke-width="1.6"/>
+    </pattern>
+  </defs>
+  <!-- A single continuous landscape across three folds. -->
+  <g transform="rotate(-8 72 58)">
+    <path d="M14 21 53 10 91 23 130 12V94L91 105 53 92 14 103Z" fill="#fbf7ee" stroke="#1a1710" stroke-width="2.5"/>
+    <circle cx="74" cy="43" r="13" fill="#b8231a"/>
+    <path d="M14 66 39 38 58 64 64 60 80 81 14 101Z"/>
+    <path d="M25 59 39 38 46 48 39 44 34 52 35 47Z" fill="#fbf7ee"/>
+    <path d="M53 83 70 63 78 66 103 31 130 58V94L91 105 53 92Z" fill="url(#shade)"/>
+    <path d="M67 96 104 58 112 62 130 39V94L91 105Z"/>
+    <path d="M88 88 105 67 112 68 126 51 113 72 106 70Z" fill="#fbf7ee"/>
+    <path d="M22 28 45 21M22 33 38 28" stroke="#1a1710" stroke-width="2"/>
+    <path d="M53 11V92M91 23V104" stroke="#fbf7ee" stroke-width="3"/>
+    <path d="M53 11V92M91 23V104" stroke="#1a1710" stroke-width="1.1"/>
+  </g>
+</svg>

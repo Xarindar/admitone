@@ -15,25 +15,23 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:opsz,wght@9..144,500..800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/tokens.css?v=marquee-bulbs" />
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/palette.css" />
+    <link rel="stylesheet" href="css/tokens.css?v=ticket-controls" />
+    <link rel="stylesheet" href="css/base.css?v=ticket-controls" />
+    <link rel="stylesheet" href="css/palette.css?v=ticket-controls" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to palette</a>
 
     <div class="palette-page">
       <header class="palette-bar">
-        <a class="back-link" href="resources.html">
-          <span class="back-arrow" aria-hidden="true">&larr;</span>
-          Back to Help Center
-        </a>
+        <a class="button button-gold button-compact back-link" href="resources.html">Help Center</a>
         <a class="bar-brand" href="index.html" aria-label="Admit One home">
           <img src="assets/logos/logo-wordmark.svg" alt="Admit One" />
         </a>
       </header>
 
       <main class="palette-stage" id="main">
+        <h1 class="sr-only">Color Palette Studio</h1>
         <div class="palette-row" id="paletteRow" aria-label="Color palette"></div>
       </main>
 
@@ -42,7 +40,7 @@
           <button class="button button-gold" id="generateBtn" type="button">Generate</button>
           <label class="brand-pick">
             <span class="brand-pick-label">Brand color</span>
-            <input type="color" id="brandColor" value="#2f8f5b" />
+            <input type="color" id="brandColor" aria-label="Brand color" value="#2f8f5b" />
           </label>
         </div>
 
@@ -51,11 +49,11 @@
         </div>
 
         <div class="toolbar-group is-end">
-          <button class="button button-dark copy-desktop" id="copyAllBtn" type="button">Copy palette</button>
-          <button class="button button-dark copy-desktop" id="shareBtn" type="button">Copy link</button>
+          <button class="button copy-desktop" id="copyAllBtn" type="button">Copy palette</button>
+          <button class="button copy-desktop" id="shareBtn" type="button">Copy link</button>
           <div class="copy-menu" id="copyMenu">
             <button
-              class="copy-menu-toggle"
+              class="button button-compact copy-menu-toggle"
               id="copyMenuToggle"
               type="button"
               aria-label="Copy options"

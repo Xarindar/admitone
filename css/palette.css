@@ -20,32 +20,7 @@
 }
 
 .palette-bar .back-link {
-  display: inline-flex;
-  align-items: center;
   justify-self: start;
-  gap: 8px;
-  min-height: 38px;
-  padding: 0 16px;
-  border: 1px solid var(--gold);
-  border-radius: 999px;
-  background: var(--gold);
-  color: var(--black);
-  font-size: 0.84rem;
-  font-weight: 800;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
-}
-
-.palette-bar .back-link:hover,
-.palette-bar .back-link:focus-visible {
-  background: var(--warm);
-  color: var(--black);
-  border-color: var(--warm);
-  outline: 0;
-}
-
-.palette-bar .back-arrow {
-  font-size: 1.1em;
-  line-height: 1;
 }
 
 .palette-bar .bar-brand {
@@ -89,10 +64,6 @@
 
 .palette-toolbar .toolbar-group.is-end {
   justify-self: end;
-}
-
-.palette-toolbar .button {
-  min-height: 40px;
 }
 
 /* Brand-color picker. */
@@ -148,16 +119,8 @@
 }
 
 .copy-menu-toggle {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--black);
-  color: var(--warm);
-  cursor: pointer;
-  box-shadow: 0 9px 20px rgba(26, 23, 16, 0.14);
-  transition: background-color 150ms ease, transform 150ms ease;
+  width: var(--button-height);
+  padding: 0;
 }
 
 .copy-menu-toggle svg {
@@ -166,13 +129,10 @@
   display: block;
 }
 
-.copy-menu-toggle:hover,
-.copy-menu-toggle:focus-visible,
 .copy-menu-toggle[aria-expanded="true"] {
-  background: var(--gold);
-  color: var(--black);
-  outline: 0;
-  transform: translateY(-1px);
+  --button-fill: var(--button-gold);
+  --button-label: var(--button-ink);
+  --button-hover: var(--button-paper);
 }
 
 .copy-menu-panel {
@@ -274,16 +234,6 @@ kbd {
 .swatch-controls {
   display: flex;
   gap: 8px;
-  opacity: 0.5;
-  transform: translateY(6px);
-  transition: opacity 180ms ease, transform 180ms ease;
-}
-
-.swatch:hover .swatch-controls,
-.swatch:focus-within .swatch-controls,
-.swatch.is-locked .swatch-controls {
-  opacity: 1;
-  transform: none;
 }
 
 .swatch-btn {
@@ -488,30 +438,30 @@ kbd {
   }
 }
 
-@media (hover: none) {
-  .swatch-controls {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 @media (max-width: 760px) {
   .palette-row {
     flex-direction: column;
   }
 
   .swatch {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    min-height: 76px;
-    padding: 12px 18px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: center;
+    gap: 4px 14px;
+    min-height: 88px;
+    padding: 10px 16px;
   }
 
-  .swatch-controls {
-    transform: none;
-    opacity: 1;
+  .swatch-role {
+    text-align: center;
+  }
+
+  .swatch-info {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    min-width: 0;
+    align-items: flex-end;
+    text-align: right;
   }
 
   .swatch-btn {
@@ -519,14 +469,8 @@ kbd {
     height: 38px;
   }
 
-  .swatch-info {
-    align-items: flex-end;
-    text-align: right;
-  }
-
   .swatch.is-showing-shades {
-    min-height: 76px;
-    padding: 12px 18px;
+    min-height: 88px;
   }
 
   .swatch-shade-stack {
@@ -539,7 +483,7 @@ kbd {
   .shade-step {
     border-top: 0;
     border-left: 1px solid color-mix(in srgb, var(--shade-ink) 18%, transparent);
-    font-size: clamp(0.52rem, 2.15vw, 0.62rem);
+    font-size: clamp(0.53rem, 2.35vw, 0.72rem);
     letter-spacing: 0.01em;
   }
 
@@ -603,19 +547,7 @@ kbd {
 @media (max-width: 520px) {
   .palette-bar {
     gap: 8px;
-    grid-template-columns: minmax(44px, 1fr) auto minmax(44px, 1fr);
-  }
-
-  .palette-bar .back-link {
-    justify-content: center;
-    width: 44px;
-    min-height: 36px;
-    padding: 0;
-    font-size: 0;
-  }
-
-  .palette-bar .back-arrow {
-    font-size: 1rem;
+    grid-template-columns: 1fr auto;
   }
 
   .palette-bar .bar-brand img {

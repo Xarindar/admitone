@@ -6,25 +6,26 @@
     <title>Admit One | Web Design Studio</title>
     <meta
       name="description"
-      content="Admit One designs clean, modern websites with useful structure and a little vintage charm."
+      content="Admit One designs websites, online stores, and appointment booking systems. Explore our work, pricing, and launch process."
     />
     <link rel="icon" href="assets/logos/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:opsz,wght@9..144,500..800&family=Great+Vibes&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:opsz,wght@9..144,500..800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/tokens.css?v=marquee-bulbs" />
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/header.css" />
-    <link rel="stylesheet" href="css/hero.css" />
-    <link rel="stylesheet" href="css/content.css?v=intro-offerings" />
-    <link rel="stylesheet" href="css/blog.css" />
-    <link rel="stylesheet" href="css/work-showcase.css" />
-    <link rel="stylesheet" href="css/pricing.css" />
-    <link rel="stylesheet" href="css/showtime.css" />
-    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="css/tokens.css?v=ticket-controls" />
+    <link rel="stylesheet" href="css/base.css?v=ticket-controls" />
+    <link rel="stylesheet" href="css/header.css?v=round-start" />
+    <link rel="preload" href="assets/marquee/oswald-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/hero.css?v=jazzr-wordmark" />
+    <link rel="stylesheet" href="css/content.css?v=ticket-controls" />
+    <link rel="stylesheet" href="css/blog.css?v=ticket-controls" />
+    <link rel="stylesheet" href="css/work-showcase.css?v=jazzr-mobile-layout" />
+    <link rel="stylesheet" href="css/pricing.css?v=studio-depth-2" />
+    <link rel="stylesheet" href="css/showtime.css?v=studio-depth-2" />
+    <link rel="stylesheet" href="css/footer.css?v=studio-depth-2" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -34,8 +35,6 @@
         <div class="hero-panel">
           <header class="site-header">
             <nav class="nav" aria-label="Primary navigation">
-              <div class="nav-spacer" aria-hidden="true"></div>
-
               <a class="brand" href="#top" aria-label="Admit One home">
                 <span class="brand-full">
                   <img src="assets/logos/logo-wordmark.svg" alt="" aria-hidden="true" />
@@ -63,207 +62,98 @@
                   <a href="#notes">Notes</a>
                   <a href="resources.html">Help</a>
                 </div>
-                <a class="nav-cta" href="#contact">Start</a>
+                <a class="button button-gold button-compact nav-cta" href="#contact">Start</a>
               </div>
             </nav>
           </header>
 
-          <div class="hero-marquee" aria-label="Now playing: Your brand, your voice">
+          <div class="hero-marquee">
+            <div class="bulb-strip bulb-strip-top" aria-hidden="true"></div>
+            <div class="bulb-strip bulb-strip-bottom" aria-hidden="true"></div>
+            <div class="bulb-strip bulb-strip-left" aria-hidden="true"></div>
+            <div class="bulb-strip bulb-strip-right" aria-hidden="true"></div>
             <div class="marquee-sign">
               <p class="marquee-kicker">Now Playing</p>
               <h1 class="marquee-headline">
-                <span class="marquee-line">
-                  <span class="marquee-line-text marquee-line-text--punctuated">Your Brand<span class="marquee-comma">,</span></span>
-                </span>
+                <span class="marquee-line"><span class="marquee-line-text">Your Brand,</span></span>
                 <span class="marquee-line"><span class="marquee-line-text">Your Voice</span></span>
               </h1>
               <div class="hero-actions">
-                <a class="button button-light" href="#contact">Start a Project</a>
-                <a class="button button-dark" href="#work">View Work</a>
+                <a class="button" href="#contact">Start a project</a>
+                <a class="button button-light" href="#work">View work</a>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="logo-rail logo-rail-static" aria-label="Now showing: clients we've designed for">
-        <div class="logo-rail-track">
-          <div class="logo-rail-set">
-            <span class="logo-cell">
-              <img class="client-logo" src="assets/logos/clients/cottage616.svg" alt="Cottage 616" />
-            </span>
-            <span class="logo-cell">
-              <img class="client-logo client-logo--hive" src="assets/logos/clients/the-hive.svg" alt="The Hive at Cottage 616" />
-            </span>
-            <span class="logo-cell logo-cell--script">
-              <span class="client-wordmark">Jazzr Photography</span>
-            </span>
-          </div>
-        </div>
+      <section class="logo-rail" aria-label="Featured project">
+        <a class="logo-cell" href="#jazzr">
+          <span>Now showing</span>
+          <strong class="jazzr-wordmark">Jazzr Photography</strong>
+        </a>
       </section>
 
-      <section class="section intro">
+      <section class="section intro" id="services">
         <h2>Admit One is your ticket to&hellip;</h2>
-
         <ul class="intro-offerings" aria-label="Website services">
           <li>
-            <span class="offering-icon" aria-hidden="true">
-              <svg viewBox="0 0 120 96" focusable="false">
-                <rect class="icon-gold icon-outline" x="14" y="19" width="76" height="58" rx="7" transform="rotate(-8 52 48)"></rect>
-                <rect class="icon-red icon-outline" x="28" y="11" width="76" height="61" rx="7" transform="rotate(5 66 42)"></rect>
-                <rect class="icon-paper icon-outline" x="24" y="23" width="80" height="60" rx="7"></rect>
-                <rect class="icon-black" x="34" y="34" width="21" height="38" rx="3"></rect>
-                <rect class="icon-red" x="62" y="35" width="30" height="8" rx="4"></rect>
-                <rect class="icon-gold" x="62" y="49" width="24" height="6" rx="3"></rect>
-                <rect class="icon-soft" x="62" y="61" width="30" height="5" rx="2.5"></rect>
-                <rect class="icon-soft" x="62" y="70" width="21" height="5" rx="2.5"></rect>
-              </svg>
-            </span>
-            <h3>Brochure Sites</h3>
+            <img src="assets/services/brochure.svg" width="144" height="116" alt="" />
+            <div>
+              <h3>Brochure Sites</h3>
+              <p>Show your work, explain what you do, and give people a way to reach you.</p>
+            </div>
           </li>
           <li>
-            <span class="offering-icon" aria-hidden="true">
-              <svg viewBox="0 0 120 96" focusable="false">
-                <rect class="icon-red icon-outline" x="38" y="24" width="25" height="35" rx="3"></rect>
-                <path class="icon-bag-handle" d="M44 24v-7c0-8 13-8 13 0v7"></path>
-                <rect class="icon-gold icon-outline" x="63" y="13" width="29" height="46" rx="2"></rect>
-                <rect class="icon-paper" x="68" y="21" width="19" height="10" rx="1"></rect>
-                <rect class="icon-soft icon-outline" x="88" y="30" width="14" height="29" rx="3"></rect>
-                <rect class="icon-black" x="91" y="25" width="8" height="6" rx="2"></rect>
-                <path class="icon-cart-handle" d="M13 19h15l4 13"></path>
-                <path class="icon-black" d="M27 30h81L96 76H38z"></path>
-                <path class="icon-gold" d="M37 40h61l-7 27H43z"></path>
-                <path class="icon-red" d="M50 40h10v27H50zM73 40h10v27H73z"></path>
-                <path class="icon-black" d="M38 72h58v8H38z"></path>
-                <circle class="icon-black" cx="46" cy="86" r="7"></circle>
-                <circle class="icon-black" cx="88" cy="86" r="7"></circle>
-                <circle class="icon-paper" cx="46" cy="86" r="2.5"></circle>
-                <circle class="icon-paper" cx="88" cy="86" r="2.5"></circle>
-              </svg>
-            </span>
-            <h3>Ecommerce</h3>
+            <img src="assets/services/store.svg" width="144" height="116" alt="" />
+            <div>
+              <h3>Ecommerce</h3>
+              <p>Give customers a place to browse your products and pay online.</p>
+            </div>
           </li>
           <li>
-            <span class="offering-icon" aria-hidden="true">
-              <svg viewBox="0 0 120 96" focusable="false">
-                <rect class="icon-paper icon-outline" x="17" y="17" width="79" height="68" rx="8"></rect>
-                <path class="icon-red" d="M17 25a8 8 0 0 1 8-8h63a8 8 0 0 1 8 8v13H17z"></path>
-                <rect class="icon-black" x="33" y="10" width="7" height="18" rx="3.5"></rect>
-                <rect class="icon-black" x="73" y="10" width="7" height="18" rx="3.5"></rect>
-                <rect class="icon-soft" x="28" y="47" width="13" height="10" rx="3"></rect>
-                <rect class="icon-gold" x="48" y="47" width="13" height="10" rx="3"></rect>
-                <rect class="icon-soft" x="68" y="47" width="13" height="10" rx="3"></rect>
-                <rect class="icon-soft" x="28" y="64" width="13" height="10" rx="3"></rect>
-                <rect class="icon-soft" x="48" y="64" width="13" height="10" rx="3"></rect>
-                <circle class="icon-gold icon-outline" cx="91" cy="70" r="21"></circle>
-                <path class="icon-check" d="m81 70 7 7 13-15"></path>
-              </svg>
-            </span>
-            <h3>Appointment Booking</h3>
+            <img src="assets/services/calendar.svg" width="144" height="116" alt="" />
+            <div>
+              <h3>Appointment Booking</h3>
+              <p>Let clients choose a service and book a time on your calendar.</p>
+            </div>
           </li>
         </ul>
       </section>
 
-      <section class="section services" id="services">
-        <h2>Three steps to showtime.</h2>
-
-        <div class="service-row">
-          <article>
-            <div class="process-graphic" aria-hidden="true">
-              <svg viewBox="0 0 180 140" focusable="false">
-                <rect class="icon-gold icon-outline" x="16" y="25" width="118" height="91" rx="10" transform="rotate(-6 75 70)"></rect>
-                <rect class="icon-paper icon-outline" x="24" y="17" width="118" height="94" rx="10"></rect>
-                <rect class="icon-red" x="24" y="17" width="118" height="25" rx="10"></rect>
-                <path class="icon-red" d="M24 32h118v10H24z"></path>
-                <circle class="icon-paper" cx="37" cy="29" r="3"></circle>
-                <circle class="icon-gold" cx="48" cy="29" r="3"></circle>
-                <circle class="icon-black" cx="59" cy="29" r="3"></circle>
-                <circle class="icon-gold" cx="40" cy="57" r="6"></circle>
-                <circle class="icon-soft" cx="40" cy="77" r="6"></circle>
-                <circle class="icon-soft" cx="40" cy="97" r="6"></circle>
-                <rect class="icon-black" x="53" y="53" width="49" height="7" rx="3.5"></rect>
-                <rect class="icon-soft" x="53" y="73" width="65" height="7" rx="3.5"></rect>
-                <rect class="icon-soft" x="53" y="93" width="42" height="7" rx="3.5"></rect>
-                <path class="icon-black icon-outline" d="M103 66h55a9 9 0 0 1 9 9v31a9 9 0 0 1-9 9h-22l-12 12v-12h-21a9 9 0 0 1-9-9V75a9 9 0 0 1 9-9Z"></path>
-                <circle class="icon-paper" cx="114" cy="91" r="4"></circle>
-                <circle class="icon-gold" cx="130" cy="91" r="4"></circle>
-                <circle class="icon-red" cx="146" cy="91" r="4"></circle>
-              </svg>
-            </div>
-            <span class="process-step">1</span>
-            <h3>Plan it out</h3>
-            <p>Your Admit One rep will ask questions about your needs and vision for the site.</p>
-          </article>
-          <article>
-            <div class="process-graphic" aria-hidden="true">
-              <svg viewBox="0 0 180 140" focusable="false">
-                <rect class="icon-red icon-outline" x="18" y="25" width="126" height="92" rx="10" transform="rotate(-6 81 71)"></rect>
-                <rect class="icon-paper icon-outline" x="28" y="16" width="132" height="98" rx="10"></rect>
-                <path class="icon-black" d="M28 26a10 10 0 0 1 10-10h112a10 10 0 0 1 10 10v17H28z"></path>
-                <circle class="icon-red" cx="42" cy="30" r="4"></circle>
-                <circle class="icon-gold" cx="55" cy="30" r="4"></circle>
-                <circle class="icon-paper" cx="68" cy="30" r="4"></circle>
-                <rect class="icon-soft" x="39" y="55" width="29" height="46" rx="5"></rect>
-                <rect class="icon-gold" x="77" y="55" width="70" height="30" rx="5"></rect>
-                <rect class="icon-red" x="77" y="92" width="32" height="9" rx="4.5"></rect>
-                <rect class="icon-black" x="115" y="92" width="32" height="9" rx="4.5"></rect>
-                <circle class="icon-red icon-outline" cx="58" cy="118" r="10"></circle>
-                <circle class="icon-gold icon-outline" cx="82" cy="118" r="10"></circle>
-                <circle class="icon-black icon-outline" cx="106" cy="118" r="10"></circle>
-                <path class="icon-paper icon-outline" d="m128 72 23 10-10 5 8 14-8 4-8-14-8 7z"></path>
-              </svg>
-            </div>
-            <span class="process-step">2</span>
-            <h3>Custom Design</h3>
-            <p>We&rsquo;ll get your brand assets ironed out and have a demo ready to preview within four weeks.</p>
-          </article>
-          <article>
-            <div class="process-graphic" aria-hidden="true">
-              <svg viewBox="0 0 180 140" focusable="false">
-                <rect class="icon-paper icon-outline" x="49" y="37" width="82" height="69" rx="8"></rect>
-                <path class="icon-gold" d="M49 46a9 9 0 0 1 9-9h64a9 9 0 0 1 9 9v14H49z"></path>
-                <circle class="icon-red" cx="61" cy="49" r="3"></circle>
-                <circle class="icon-black" cx="72" cy="49" r="3"></circle>
-                <path class="icon-red" d="m90 67 6 12 14 2-10 10 3 14-13-7-13 7 3-14-10-10 14-2z"></path>
-                <path class="icon-red icon-outline" d="M10 18c22 14 47 18 77 0-8 14-17 29-24 44-4 8-7 13-10 17 6 14 11 29 15 45H10Z"></path>
-                <path class="icon-red icon-outline" d="M170 18c-22 14-47 18-77 0 8 14 17 29 24 44 4 8 7 13 10 17-6 14-11 29-15 45h58Z"></path>
-                <path class="icon-curtain-fold" d="M28 24c9 20 12 39 17 55-5 17-8 29-10 41M52 28c3 17 3 34 1 50 4 15 7 28 9 41"></path>
-                <path class="icon-curtain-fold" d="M152 24c-9 20-12 39-17 55 5 17 8 29 10 41M128 28c-3 17-3 34-1 50-4 15-7 28-9 41"></path>
-                <path class="icon-gold icon-outline" d="M45 72c5-4 11-4 17 0l-2 14c-5 3-10 3-15 0Z"></path>
-                <path class="icon-gold icon-outline" d="M135 72c-5-4-11-4-17 0l2 14c5 3 10 3 15 0Z"></path>
-                <circle class="icon-black" cx="53" cy="79" r="4"></circle>
-                <circle class="icon-black" cx="127" cy="79" r="4"></circle>
-                <circle class="icon-gold icon-outline" cx="29" cy="17" r="6"></circle>
-                <circle class="icon-gold icon-outline" cx="153" cy="15" r="5"></circle>
-                <path class="icon-confetti" d="m63 17-8 12M82 7l3 14M105 8l-2 14M126 14l8 12M145 31l13 5M35 31l-13 5"></path>
-                <rect class="icon-red" x="48" y="7" width="6" height="13" rx="3" transform="rotate(-32 51 13)"></rect>
-                <rect class="icon-gold" x="68" y="2" width="6" height="12" rx="3" transform="rotate(18 71 8)"></rect>
-                <rect class="icon-red" x="116" y="3" width="6" height="13" rx="3" transform="rotate(28 119 9)"></rect>
-                <rect class="icon-gold" x="136" y="8" width="6" height="12" rx="3" transform="rotate(-24 139 14)"></rect>
-                <path class="icon-red" d="m19 8 4 7 8 1-6 5 2 8-8-4-7 4 1-8-6-5 8-1z"></path>
-                <path class="icon-gold" d="m160 42 3 5 6 1-4 4 1 6-6-3-5 3 1-6-5-4 6-1z"></path>
-                <circle class="icon-red" cx="43" cy="19" r="4"></circle>
-                <circle class="icon-gold" cx="98" cy="16" r="4"></circle>
-                <circle class="icon-red" cx="150" cy="59" r="4"></circle>
-              </svg>
-            </div>
-            <span class="process-step">3</span>
-            <h3>Launch Day!</h3>
-            <p>Admit One will assist with launch logistics and be on standby for real-time support.</p>
-          </article>
-        </div>
+      <section class="section process" id="process" aria-labelledby="process-title">
+        <h2 id="process-title">Three steps to showtime.</h2>
+        <ol class="process-steps" role="list">
+          <li>
+            <span class="process-act">Act I</span>
+            <h3>Plan the site</h3>
+            <p>We plan how visitors will find your work, book a time, or make a purchase.</p>
+          </li>
+          <li>
+            <span class="process-act">Act II</span>
+            <h3>Review the design</h3>
+            <p>Within four weeks, you’ll try a working demo with your own photos and copy.</p>
+          </li>
+          <li>
+            <span class="process-act">Act III</span>
+            <h3>Go live</h3>
+            <p>We help connect your domain and stay with you through launch.</p>
+          </li>
+        </ol>
       </section>
 
       <section class="section work" id="work">
         <div class="section-heading">
           <div>
-            <h2>Wanna see a test screening?</h2>
+            <h2>Selected work</h2>
           </div>
-          <a class="small-link" href="#contact">Start yours</a>
+          <a class="button button-compact" href="#contact">Start yours</a>
         </div>
 
         <div class="project-showcase">
-          <article class="project-card">
+          <!-- Keep paused projects out of the page and avoid loading their previews. -->
+          <template id="paused-projects">
+          <article class="project-card" id="cottage616">
             <button
               class="project-laptop"
               type="button"
@@ -284,14 +174,14 @@
             <div class="project-summary">
               <p>Event Venue</p>
               <h3>Cottage 616</h3>
-              <span>A warm, booking-first site for an intimate venue.</span>
-              <button class="project-open" type="button" data-case-study="cottage616" aria-haspopup="dialog" aria-controls="case-study-dialog">
-                Explore the project <span aria-hidden="true">&#8599;</span>
+              <span>Couples can explore the venue and schedule a tour.</span>
+              <button class="button button-red project-open" type="button" data-case-study="cottage616" aria-haspopup="dialog" aria-controls="case-study-dialog">
+                Explore the project
               </button>
             </div>
           </article>
 
-          <article class="project-card project-card--reverse">
+          <article class="project-card project-card--reverse" id="the-hive">
             <button
               class="project-laptop"
               type="button"
@@ -312,14 +202,15 @@
             <div class="project-summary">
               <p>Head-Spa Retreat</p>
               <h3>The Hive</h3>
-              <span>A calm, sensory landing page for scalp care and relaxation.</span>
-              <button class="project-open" type="button" data-case-study="the-hive" aria-haspopup="dialog" aria-controls="case-study-dialog">
-                Explore the project <span aria-hidden="true">&#8599;</span>
+              <span>First-time guests can see what a head spa visit involves before they book.</span>
+              <button class="button button-red project-open" type="button" data-case-study="the-hive" aria-haspopup="dialog" aria-controls="case-study-dialog">
+                Explore the project
               </button>
             </div>
           </article>
 
-          <article class="project-card">
+          </template>
+          <article class="project-card" id="jazzr">
             <button
               class="project-laptop"
               type="button"
@@ -331,19 +222,22 @@
               <span class="laptop-lid">
                 <span class="laptop-camera" aria-hidden="true"></span>
                 <span class="laptop-screen">
-                  <img src="assets/work/jazzr.jpg" alt="" aria-hidden="true" />
-                  <span class="laptop-cue"><span>View case study</span></span>
+                  <img src="assets/work/jazzr-desktop.jpg" width="1440" height="891" alt="" />
                 </span>
               </span>
               <span class="laptop-base" aria-hidden="true"><span></span></span>
+              <span class="project-phone" aria-hidden="true">
+                <img src="assets/work/jazzr-mobile.jpg" width="390" height="813" alt="" />
+              </span>
             </button>
             <div class="project-summary">
-              <p>Photography</p>
+              <p>Portfolio &amp; print shop</p>
               <h3>Jazzr Photography</h3>
-              <span>A moody, image-led portfolio and booking site.</span>
-              <button class="project-open" type="button" data-case-study="jazzr" aria-haspopup="dialog" aria-controls="case-study-dialog">
-                Explore the project <span aria-hidden="true">&#8599;</span>
-              </button>
+              <span>A photography website with online booking, a print shop and automated client galleries.</span>
+              <div class="project-actions">
+                <button class="button button-red project-open" type="button" data-case-study="jazzr" aria-haspopup="dialog" aria-controls="case-study-dialog">View case study</button>
+                <a class="button button-light project-live" href="https://jazzrphotography.com/" target="_blank" rel="noopener">Visit site<span class="sr-only"> (opens in a new tab)</span></a>
+              </div>
             </div>
           </article>
         </div>
@@ -352,27 +246,27 @@
       <section class="section showrunner" id="showrunner">
         <div class="showrunner-grid">
           <div class="showrunner-copy">
-            <h2>Your show to run</h2>
+            <h2>Run your site with Showrunner</h2>
             <ul class="showrunner-points">
               <li>Edit your header, copy, and calls to action</li>
               <li>Add, reorder, and hide testimonials and services</li>
               <li>Swap photos and gallery images anytime</li>
               <li>Turn on booking and take payments online</li>
             </ul>
-            <a href="#contact" class="button button-dark">See how it works</a>
+            <a href="#contact" class="button">Ask about Showrunner</a>
           </div>
           <figure class="showrunner-shot">
             <img src="assets/showrunner/dashboard.jpg" alt="The Showrunner admin dashboard: a sidebar with Content, Appointments, Services, Media, Testimonials, and Payments, plus a getting-started checklist for setting up a booking site." />
-            <figcaption>The real Showrunner dashboard &mdash; every client gets their own.</figcaption>
+            <figcaption>The Showrunner dashboard for a booking site.</figcaption>
           </figure>
         </div>
       </section>
 
       <section class="section pricing" id="pricing">
-        <h2>Showtimes for whatever stage your business is at</h2>
+        <h2>Website packages &amp; pricing</h2>
 
         <div class="pricing-grid">
-          <article class="tier-ticket" style="--reveal-delay: 0ms">
+          <article class="tier-ticket">
             <div class="ticket-inner">
               <div class="ticket-body">
                 <p class="ticket-tier">Brochure</p>
@@ -383,7 +277,7 @@
                   <li>Mobile-responsive design</li>
                   <li>Hosted &amp; launched for you</li>
                 </ul>
-                <a href="#contact" class="button button-dark">Get Started</a>
+                <a href="#contact" class="button">Ask about Opening Night</a>
               </div>
               <div class="ticket-stub">
                 <div class="ticket-price">
@@ -398,7 +292,7 @@
             </div>
           </article>
 
-          <article class="tier-ticket featured-price" style="--reveal-delay: 120ms">
+          <article class="tier-ticket featured-price">
             <span class="ticket-flag">Most Requested</span>
             <div class="ticket-inner">
               <div class="ticket-body">
@@ -410,7 +304,7 @@
                   <li>Showrunner self-serve editing</li>
                   <li>Extra pages &amp; sections</li>
                 </ul>
-                <a href="#contact" class="button button-light">Get Started</a>
+                <a href="#contact" class="button button-light">Ask about Full House</a>
               </div>
               <div class="ticket-stub">
                 <div class="ticket-price">
@@ -425,7 +319,7 @@
             </div>
           </article>
 
-          <article class="tier-ticket" style="--reveal-delay: 240ms">
+          <article class="tier-ticket">
             <div class="ticket-inner">
               <div class="ticket-body">
                 <p class="ticket-tier">Subscription</p>
@@ -436,7 +330,7 @@
                   <li>New sections when you need them</li>
                   <li>Priority support</li>
                 </ul>
-                <a href="#contact" class="button button-dark">Get Started</a>
+                <a href="#contact" class="button">Ask about Encore</a>
               </div>
               <div class="ticket-stub">
                 <div class="ticket-price">
@@ -453,105 +347,47 @@
         </div>
       </section>
 
-      <section class="section testimonials">
-        <div class="section-heading">
-          <div>
-            <h2>What the placeholder clients say.</h2>
-          </div>
-          <div class="mini-controls" aria-hidden="true"><span></span><span></span></div>
-        </div>
-
-        <div class="testimonial-row">
-          <figure>
-            <img src="https://picsum.photos/seed/admit-one-client-a/360/360" alt="Placeholder client portrait" />
-            <blockquote>"The first draft finally made the brand feel organized."</blockquote>
-            <figcaption>Marin Reed</figcaption>
-          </figure>
-          <figure>
-            <img src="https://picsum.photos/seed/admit-one-client-b/360/360" alt="Placeholder client portrait" />
-            <blockquote>"Warm, direct, and much easier for customers to scan."</blockquote>
-            <figcaption>Lena Soto</figcaption>
-          </figure>
-          <figure>
-            <img src="https://picsum.photos/seed/admit-one-client-c/360/360" alt="Placeholder client portrait" />
-            <blockquote>"The placeholder approach let us keep moving."</blockquote>
-            <figcaption>Ari Kim</figcaption>
-          </figure>
-          <figure>
-            <img src="https://picsum.photos/seed/admit-one-client-d/360/360" alt="Placeholder client portrait" />
-            <blockquote>"It felt polished without losing the handmade quality."</blockquote>
-            <figcaption>Nora Vale</figcaption>
-          </figure>
-        </div>
-      </section>
-
       <section class="section notes" id="notes">
         <div class="section-heading">
-          <div>
-            <h2>Latest insights and trends.</h2>
-          </div>
-          <a class="small-link" href="blog.html">Read more</a>
+          <h2>Studio notes</h2>
+          <a class="button button-compact" href="blog.html" data-all-notes hidden>All notes</a>
         </div>
-
         <div class="notes-grid" data-blog-grid aria-live="polite">
-          <article data-blog-fallback>
-            <img src="https://picsum.photos/seed/admit-one-note-a/520/360" alt="Placeholder website planning" />
-            <p>Design Direction</p>
-            <h3>How to make placeholder assets feel intentional.</h3>
-          </article>
-          <article data-blog-fallback>
-            <img src="https://picsum.photos/seed/admit-one-note-b/520/360" alt="Placeholder content planning" />
-            <p>Content</p>
-            <h3>What your homepage needs before the visuals arrive.</h3>
-          </article>
-          <article data-blog-fallback>
-            <img src="https://picsum.photos/seed/admit-one-note-c/520/360" alt="Placeholder development screen" />
-            <p>Launch</p>
-            <h3>Small QA checks that make a site feel finished.</h3>
-          </article>
+          <nav class="notes-guides" aria-label="Launch guides">
+            <a class="button button-light" href="github-setup-guide.html">Set up GitHub</a>
+            <a class="button button-light" href="railway-setup-guide.html">Set up Railway</a>
+            <a class="button button-light" href="domain-handoff-guide.html">Hand off your domain</a>
+          </nav>
         </div>
       </section>
 
       <section class="showtime-reveal" id="contact" aria-labelledby="showtime-title">
-        <div class="showtime-sticky">
-          <div class="showtime-layer showtime-layer-dark">
-            <div class="showtime-copy">
-              <h2 id="showtime-title">Ready for showtime?</h2>
-              <a class="button button-light" href="#contact">Start the Project</a>
-            </div>
+        <div class="section contact-banner">
+          <div class="contact-copy">
+            <h2 id="showtime-title">Ready for showtime?</h2>
+            <p>Tell us about your business, what the site needs to do, and when you’d like to launch.</p>
+            <a href="mailto:hello@admitone.studio">hello@admitone.studio</a>
           </div>
-          <div class="showtime-layer showtime-layer-light" aria-hidden="true">
-            <div class="showtime-curtain-panel showtime-curtain-left"></div>
-            <div class="showtime-curtain-panel showtime-curtain-right"></div>
-            <div class="showtime-copy">
-              <h2>Ready for showtime?</h2>
-              <span class="button button-dark">Start the Project</span>
+          <form class="contact-form" action="mailto:hello@admitone.studio" method="post" enctype="text/plain">
+            <div class="inquiry-topic" hidden>
+              <span></span>
+              <button type="button">Clear</button>
             </div>
-          </div>
-
-          <div class="showtime-form-panel">
-            <div class="contact-banner">
-              <div class="contact-copy">
-                <h2>We combine clean structure with a little ticket-window charm.</h2>
-                <a href="mailto:hello@admitone.studio" class="button button-light">hello@admitone.studio</a>
-              </div>
-              <form class="contact-form" action="#" method="post">
-                <label>
-                  Name
-                  <input type="text" name="name" autocomplete="name" placeholder="Your name" />
-                </label>
-                <label>
-                  Email
-                  <input type="email" name="email" autocomplete="email" placeholder="you@example.com" />
-                </label>
-                <label>
-                  Project
-                  <textarea name="message" rows="4" placeholder="What are we making?"></textarea>
-                </label>
-                <button class="button button-gold" type="submit">Send Inquiry</button>
-              </form>
-            </div>
-          </div>
+            <label>
+              Name
+              <input type="text" name="name" autocomplete="name" required />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" autocomplete="email" required />
+            </label>
+            <label>
+              About your project
+              <textarea name="message" rows="4" required></textarea>
+            </label>
+            <button class="button button-gold" type="submit">Open email draft</button>
+            <p>Review and send your inquiry in your email app.</p>
+          </form>
         </div>
       </section>
     </main>
@@ -564,7 +400,7 @@
           </span>
           <span class="brand-name">Admit One</span>
         </a>
-        <p>Web design for clean launches and memorable first impressions.</p>
+        <a class="footer-email" href="mailto:hello@admitone.studio">hello@admitone.studio</a>
         <nav aria-label="Footer navigation">
           <a href="#services">Services</a>
           <a href="#work">Work</a>
@@ -576,25 +412,14 @@
       </div>
     </footer>
 
-    <div
-      class="case-study-dialog"
-      id="case-study-dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-hidden="true"
-      aria-labelledby="case-study-title"
-      inert
-    >
-      <div class="case-study-zoom">
-        <div class="case-study-scroll">
-          <button class="case-study-back" type="button" aria-label="Back to selected work">
-            <span class="back-arrow" aria-hidden="true">&#8592;</span>
-            <span>Back to work</span>
-          </button>
-          <div class="case-study-mount"></div>
-        </div>
+    <dialog class="case-study-dialog" id="case-study-dialog" aria-labelledby="case-study-title">
+      <div class="case-study-bar">
+        <button class="button button-compact case-study-back" type="button" autofocus>Back to work</button>
+        <img src="assets/logos/logo-icon.svg" width="49" height="35" alt="Admit One" />
+        <a class="button button-red button-compact case-study-visit" target="_blank" rel="noopener">Visit site<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
-    </div>
+      <div class="case-study-mount"></div>
+    </dialog>
 
     <template id="case-study-cottage616">
       <article class="case-study-page">
@@ -605,13 +430,12 @@
             <h2 data-case-study-title>Cottage 616</h2>
             <span>A welcoming digital front door built to turn interest into venue tours.</span>
           </div>
-          <span class="case-scroll-cue" aria-hidden="true">Scroll for the story <b>&darr;</b></span>
         </header>
         <div class="case-study-body">
           <div class="case-study-intro">
             <p class="eyebrow">The assignment</p>
             <h3>Make planning a celebration feel personal, clear, and easy to act on.</h3>
-            <a class="button button-dark" href="https://www.cottage616.com/" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">&#8599;</span></a>
+            <a class="button" href="https://www.cottage616.com/" target="_blank" rel="noopener">Visit live site</a>
           </div>
           <div class="case-study-columns">
             <section>
@@ -646,13 +470,12 @@
             <h2 data-case-study-title>The Hive</h2>
             <span>A quiet, sensory introduction to an unfamiliar kind of care.</span>
           </div>
-          <span class="case-scroll-cue" aria-hidden="true">Scroll for the story <b>&darr;</b></span>
         </header>
         <div class="case-study-body">
           <div class="case-study-intro">
             <p class="eyebrow">The assignment</p>
             <h3>Explain a new wellness service without losing the sense of calm that makes it special.</h3>
-            <a class="button button-dark" href="https://www.cottage616.com/the-hive.html" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">&#8599;</span></a>
+            <a class="button" href="https://www.cottage616.com/the-hive.html" target="_blank" rel="noopener">Visit live site</a>
           </div>
           <div class="case-study-columns">
             <section>
@@ -679,48 +502,86 @@
     </template>
 
     <template id="case-study-jazzr">
-      <article class="case-study-page">
-        <header class="case-study-hero case-study-hero--jazzr">
-          <img src="assets/work/jazzr.jpg" alt="Jazzr Photography portfolio website" />
-          <div class="case-study-hero-copy">
-            <p>Photography &middot; Portfolio &amp; Booking</p>
+      <article class="jazzr-story">
+        <header class="jazzr-cover">
+          <div class="jazzr-copy">
+            <p class="jazzr-location">Web design &amp; development</p>
             <h2 data-case-study-title>Jazzr Photography</h2>
-            <span>An image-led portfolio that makes the photographer's point of view unmistakable.</span>
+            <p>Jasmine Reindl’s homepage opens with a randomly chosen photograph and keeps <strong>Book a Session</strong> in the header. Visitors can compare packages and pick a date. After the shoot, the site handles selections, prints and digital delivery.</p>
           </div>
-          <span class="case-scroll-cue" aria-hidden="true">Scroll for the story <b>&darr;</b></span>
+          <div class="jazzr-devices">
+            <div class="jazzr-window">
+              <span>jazzrphotography.com</span>
+              <img src="assets/work/jazzr-home.jpg" width="1425" height="882" alt="Jazzr homepage with Book a Session in the upper right" />
+            </div>
+            <div class="project-phone">
+              <img src="assets/work/jazzr-mobile.jpg" width="390" height="813" alt="Jazzr’s mobile portfolio organized by session type" />
+            </div>
+          </div>
         </header>
-        <div class="case-study-body">
-          <div class="case-study-intro">
-            <p class="eyebrow">The assignment</p>
-            <h3>Let the work create an emotional connection, then make booking feel effortless.</h3>
-            <a class="button button-dark" href="https://xarindar.com/jazz/" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">&#8599;</span></a>
+
+        <section class="jazzr-spread jazzr-routes">
+          <div class="jazzr-copy">
+            <div>
+              <h3>All roads lead to booking.</h3>
+              <p>Visitors can book the moment they’re ready, whether they’ve just arrived or they’re deep in an album.</p>
+            </div>
+            <div class="jazzr-switch" role="group" aria-label="Show booking examples">
+              <button type="button" class="button button-compact" aria-pressed="true" aria-controls="route-booking">Booking</button>
+              <button type="button" class="button button-compact" aria-pressed="false" aria-controls="route-session">Sessions</button>
+              <button type="button" class="button button-compact" aria-pressed="false" aria-controls="route-gallery">Albums</button>
+            </div>
           </div>
-          <div class="case-study-columns">
-            <section>
-              <span class="case-number">01</span>
-              <p class="eyebrow">Client needs</p>
-              <h4>A portfolio with atmosphere that still works as a practical sales tool.</h4>
-              <p>Jazzr needed space for expressive, story-rich photography without burying package information or the route to a session. The brand had to feel personal and artistic while staying easy to navigate.</p>
-            </section>
-            <section>
-              <span class="case-number">02</span>
-              <p class="eyebrow">Our solution</p>
-              <h4>Cinematic images, restrained type, and a simple path to inquiry.</h4>
-              <p>We kept the interface quiet so every frame could carry the story. Clear portfolio groupings, concise package guidance, and persistent booking cues turn that emotional first impression into action.</p>
-            </section>
+          <div class="jazzr-examples" aria-live="polite">
+            <figure id="route-booking">
+              <div class="jazzr-screen"><img src="assets/work/jazzr-booking.jpg" alt="Find your package shows family session packages side by side" /></div>
+              <figcaption>On <strong>Find your package</strong>, visitors compare prices and what’s included before choosing a package and picking a date.</figcaption>
+            </figure>
+            <figure id="route-session" hidden>
+              <div class="jazzr-screen"><img src="assets/work/jazzr-feature.jpg" alt="Book this session below the wedding packages" /></div>
+              <figcaption><strong>Book this session</strong> takes couples straight to wedding packages, skipping the service list.</figcaption>
+            </figure>
+            <figure id="route-gallery" hidden>
+              <div class="jazzr-screen"><img src="assets/work/jazzr-portfolio.jpg" alt="Book Now in the lower corner of a full-screen album" /></div>
+              <figcaption><strong>Book Now</strong> stays in the corner as visitors scroll. No need to hunt for the menu.</figcaption>
+            </figure>
           </div>
-          <div class="case-outcomes">
-            <p class="eyebrow">Built to deliver</p>
-            <div><span>01</span><strong>Distinct visual voice</strong></div>
-            <div><span>02</span><strong>Scannable packages</strong></div>
-            <div><span>03</span><strong>Direct session booking</strong></div>
+        </section>
+
+        <section class="jazzr-spread jazzr-shop">
+          <div class="jazzr-copy">
+            <div>
+              <h3>A print shop built into the gallery.</h3>
+              <p>We paired Jasmine’s landscapes with print options. Visitors can order a framed print or canvas directly, or adjust the size and crop.</p>
+            </div>
+            <a class="button button-light" href="https://jazzrphotography.com/prints" target="_blank" rel="noopener">Explore the shop<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
-        </div>
+          <div class="jazzr-screen">
+            <img src="assets/work/jazzr-prints.jpg" width="1230" height="815" loading="lazy" alt="Quick print ordering below the Cliffs of Moher preview" />
+          </div>
+        </section>
+
+        <section class="jazzr-spread jazzr-delivery">
+          <div class="jazzr-copy">
+            <h3>One email after the shoot.</h3>
+            <p>When Jasmine publishes a gallery, the site automatically emails her client a private link. A counter tracks how many photos they can still choose from their package.</p>
+            <p>From that same link, clients can order prints of their selections and download the full-resolution files together.</p>
+          </div>
+          <div class="jazzr-devices">
+            <div class="jazzr-screen">
+              <img src="assets/work/jazzr-select.jpg" width="1120" height="780" loading="lazy" alt="Selected proofs and a prompt to choose two more photos" />
+            </div>
+            <div class="project-phone">
+              <img src="assets/work/jazzr-ready.jpg" width="390" height="844" loading="lazy" alt="Mobile delivery with download, sharing and print options" />
+            </div>
+          </div>
+        </section>
       </article>
     </template>
 
     <script src="js/blog-config.js"></script>
-    <script src="js/blog.js"></script>
-    <script src="js/main.js?v=case-study-laptops"></script>
+    <script src="js/blog.js?v=ticket-controls"></script>
+    <script src="js/marquee.js"></script>
+    <script src="js/main.js?v=jazzr-ui3"></script>
   </body>
 </html>

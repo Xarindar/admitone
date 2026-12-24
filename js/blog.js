@@ -34,23 +34,6 @@
     return payload.data || {};
   }
 
-  function makeImage(source, title) {
-    if (!source) {
-      const placeholder = document.createElement("span");
-      placeholder.className = "note-image-placeholder";
-      placeholder.setAttribute("aria-hidden", "true");
-      return placeholder;
-    }
-
-    const image = document.createElement("img");
-    image.alt = "";
-    image.decoding = "async";
-    image.loading = "lazy";
-    image.src = source;
-    image.title = title;
-    return image;
-  }
-
   function makePostCard(post, options = {}) {
     const article = document.createElement("article");
     article.className = "note-card";
@@ -58,7 +41,13 @@
     const link = document.createElement("a");
     link.className = "note-link";
     link.href = `blog.html?slug=${encodeURIComponent(post.slug)}`;
-    link.append(makeImage(post.thumbnailUrl, post.title));
+    if (post.thumbnailUrl) {
+      const image = document.createElement("img");
+      image.alt = "";
+      image.loading = "lazy";
+      image.src = post.thumbnailUrl;
+      link.append(image);
+    }
 
     const copy = document.createElement("span");
     copy.className = "note-card-copy";
@@ -99,7 +88,11 @@
     panel.className = "blog-message";
     const text = document.createElement("p");
     text.textContent = message;
-    panel.append(text);
+    const guides = document.createElement("a");
+    guides.className = "button button-red";
+    guides.href = "resources.html#setup-guides";
+    guides.textContent = "Browse setup guides";
+    panel.append(text, guides);
     return panel;
   }
 
@@ -109,6 +102,7 @@
       const { posts = [] } = await requestBlog();
       if (!posts.length) return;
       homeGrid.replaceChildren(...posts.slice(0, 3).map((post) => makePostCard(post)));
+      homeGrid.closest(".notes").querySelector("[data-all-notes]").hidden = false;
       homeGrid.dataset.blogState = "ready";
     } catch (error) {
       console.warn("[admit-one-blog]", error);
@@ -123,11 +117,11 @@
       libraryGrid.replaceChildren(
         ...(posts.length
           ? posts.map((post) => makePostCard(post, { showExcerpt: true }))
-          : [makeMessage("No stories are published yet. Check back soon.")])
+          : [makeMessage("Our first studio note is still in the works.")])
       );
       libraryGrid.dataset.blogState = "ready";
     } catch (error) {
-      libraryGrid.replaceChildren(makeMessage(error instanceof Error ? error.message : "The blog could not be loaded."));
+      libraryGrid.replaceChildren(makeMessage("We couldn’t load the studio notes. Try refreshing the page."));
       libraryGrid.dataset.blogState = "error";
     }
   }
@@ -178,7 +172,7 @@
       const description = document.querySelector('meta[name="description"]');
       if (description && post.excerpt) description.setAttribute("content", post.excerpt);
     } catch (error) {
-      const message = error instanceof Error ? error.message : "The story could not be loaded.";
+      const message = "We couldn’t open this note. Check the link or browse all notes.";
       const title = story.querySelector("[data-blog-title]");
       if (title) title.textContent = "Story unavailable";
       if (status) status.textContent = message;

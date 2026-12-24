@@ -91,6 +91,10 @@
   top: 96px;
   display: grid;
   gap: 22px;
+  padding: 20px;
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: var(--paper-shadow);
 }
 
 .guide-progress {
@@ -215,7 +219,7 @@
   color: var(--muted);
 }
 
-.guide-section a {
+.guide-section a:not(.button) {
   color: var(--black);
   font-weight: 800;
   text-decoration: underline;
@@ -362,7 +366,7 @@
 
 .guide-callout {
   padding: 14px 16px;
-  border-left: 3px solid var(--gold);
+  border-block: 1px solid var(--line-strong);
   background: var(--paper-2);
 }
 
@@ -435,12 +439,6 @@
   gap: 8px;
 }
 
-.guide-template-actions .button {
-  min-height: 36px;
-  font-size: 0.78rem;
-  text-decoration: none;
-}
-
 .guide-template pre {
   margin: 0;
   padding: 16px;
@@ -478,11 +476,6 @@
   margin-bottom: 4px;
   color: var(--black);
   font-size: 1rem;
-}
-
-.guide-routes strong::before {
-  content: "→ ";
-  color: var(--red);
 }
 
 .guide-routes p {
@@ -571,13 +564,10 @@
 
 .guide-page-link {
   display: grid;
+  justify-content: stretch;
   gap: 4px;
   padding: 16px 18px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--paper);
-  color: var(--black);
-  transition: background 150ms ease;
+  text-align: left;
 }
 
 .guide-page-link.is-next {
@@ -594,24 +584,7 @@
 
 .guide-page-link strong {
   font-size: 1.02rem;
-  font-weight: 800;
   line-height: 1.25;
-}
-
-.guide-page-link.is-prev strong::before {
-  content: "← ";
-  color: var(--red);
-}
-
-a.guide-page-link.is-next strong::after {
-  content: " →";
-  color: var(--red);
-}
-
-a.guide-page-link:hover,
-a.guide-page-link:focus-visible {
-  background: var(--paper-2);
-  outline: 0;
 }
 
 .guide-page-link.is-pending {
@@ -715,7 +688,16 @@ a.guide-page-link:focus-visible {
 
 @media (max-width: 760px) {
   body.has-guide-mobile-progress {
-    padding-bottom: 72px;
+    padding-bottom: 56px;
+  }
+
+  .has-guide-mobile-progress .guide-progress-label,
+  .has-guide-mobile-progress .guide-progress-track {
+    display: none;
+  }
+
+  .guide-section {
+    scroll-margin-bottom: 64px;
   }
 
   .guide-intro {
@@ -761,17 +743,13 @@ a.guide-page-link:focus-visible {
 
   .guide-mobile-progress {
     position: fixed;
-    left: 16px;
-    right: 16px;
-    bottom: 16px;
+    inset: auto 0 0;
     z-index: 70;
     display: grid;
     gap: 8px;
-    padding: 12px 14px;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius);
+    padding: 10px 18px max(10px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line-strong);
     background: var(--paper);
-    box-shadow: var(--shadow);
   }
 
   .guide-mobile-progress-copy {

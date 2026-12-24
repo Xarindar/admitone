@@ -114,6 +114,8 @@ h1 {
 }
 
 h2 {
+  text-wrap: balance;
+  letter-spacing: -.025em;
   max-width: 720px;
   margin: 0 auto 14px;
   font-size: 3rem;
@@ -129,16 +131,6 @@ h3 {
   line-height: 1.08;
 }
 
-.small-link {
-  min-height: 38px;
-  display: inline-flex;
-  align-items: center;
-  border-bottom: 2px solid var(--red);
-  color: var(--black);
-  font-size: 0.9rem;
-  font-weight: 800;
-}
-
 /* Buttons */
 .hero-actions {
   display: flex;
@@ -147,50 +139,101 @@ h3 {
   gap: 10px;
 }
 
+/* Put the ticket edge on its own layer so the focus ring stays intact. */
 .button {
-  min-height: 42px;
+  --button-fill: var(--button-ink);
+  --button-label: var(--button-paper);
+  --button-hover: #393328;
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
-  padding: 0 17px;
-  border: 1px solid currentColor;
-  font-size: 0.84rem;
-  font-weight: 800;
+  min-height: var(--button-height);
+  padding: 8px var(--button-padding);
+  border: 0;
+  background: transparent;
+  color: var(--button-label);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-weight);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
   cursor: pointer;
-  transition: transform 150ms ease, background-color 150ms ease, color 150ms ease;
+  filter: var(--button-shadow);
+  transition: transform var(--button-duration) ease;
 }
 
-.button:hover,
-.button:focus-visible {
-  transform: translateY(-2px);
-  outline: 0;
+.button::before {
+  --cut: transparent var(--button-notch), black calc(var(--button-notch) + 1px);
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--button-fill);
+  mask:
+    radial-gradient(circle at 0 0, var(--cut)),
+    radial-gradient(circle at 100% 0, var(--cut)),
+    radial-gradient(circle at 0 100%, var(--cut)),
+    radial-gradient(circle at 100% 100%, var(--cut));
+  mask-composite: intersect;
+  box-shadow: var(--button-edge);
+  transition: background-color var(--button-duration) ease;
+}
+
+.button-red {
+  --button-fill: var(--button-red);
+  --button-hover: #951a14;
 }
 
 .button-light {
-  background: var(--warm);
-  color: var(--black);
-}
-
-.button-light:hover,
-.button-light:focus-visible {
-  background: var(--gold);
-}
-
-.button-dark {
-  background: var(--black);
-  color: var(--warm);
-}
-
-.button-dark:hover,
-.button-dark:focus-visible {
-  background: var(--gold);
-  color: var(--black);
+  --button-fill: var(--button-paper);
+  --button-label: var(--button-ink);
+  --button-hover: var(--paper-2);
 }
 
 .button-gold {
-  background: var(--gold);
-  color: var(--black);
+  --button-fill: var(--button-gold);
+  --button-label: var(--button-ink);
+  --button-hover: #efc263;
+}
+
+.button-compact {
+  --button-height: var(--button-height-compact);
+  --button-padding: var(--button-padding-compact);
+  --button-font-size: var(--button-font-size-compact);
+  --button-notch: 4px;
+}
+
+.button[hidden] {
+  display: none;
+}
+
+.button:hover:not(:disabled, [aria-disabled="true"])::before {
+  background: var(--button-hover);
+}
+
+.button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--button-focus);
+}
+
+.button:active:not(:disabled, [aria-disabled="true"]) {
+  transform: translateY(1px);
+  filter: none;
+}
+
+.button:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  opacity: .55;
+  filter: none;
+}
+
+@media (forced-colors: active) {
+  .button {
+    border: 1px solid ButtonText;
+    filter: none;
+  }
 }
 
 @media (max-width: 980px) {
@@ -206,7 +249,7 @@ h3 {
 @media (max-width: 760px) {
   .section,
   .footer-inner {
-    width: min(100% - 24px, 1120px);
+    width: min(100% - 36px, 1120px);
   }
 
   h1 {
@@ -231,10 +274,6 @@ h3 {
 }
 
 @media (max-width: 520px) {
-  .section,
-  .footer-inner {
-    width: min(100% - 16px, 1120px);
-  }
 
   .hero-actions {
     gap: 8px;
@@ -242,9 +281,8 @@ h3 {
 
   .hero-actions .button {
     min-width: 116px;
-    min-height: 38px;
     padding-inline: 13px;
-    font-size: 0.78rem;
+    font-size: 0.85rem;
   }
 }
 
@@ -255,5 +293,29 @@ h3 {
 
   h2 {
     font-size: 1.9rem;
+  }
+}
+
+main > .section[id],
+#contact {
+  scroll-margin-top: 64px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .site-header, .site-header *, .button, .button::before {
+    transition: none;
+  }
+
+  .button:active:not(:disabled, [aria-disabled="true"]) {
+    transform: none;
   }
 }

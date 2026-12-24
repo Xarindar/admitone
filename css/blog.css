@@ -27,35 +27,6 @@
   max-width: 680px;
 }
 
-.notes:has(.notes-guides) {
-  display: grid;
-  grid-template-columns: 2fr 3fr;
-  gap: clamp(32px, 6vw, 84px);
-  align-items: start;
-}
-
-.notes:has(.notes-guides) .section-heading {
-  margin: 0;
-}
-
-.notes-guides {
-  display: grid;
-  gap: 10px;
-}
-
-.notes-guides .button {
-  justify-content: start;
-  min-height: 52px;
-  font-size: 1.06rem;
-}
-
-@media (max-width: 760px) {
-  .notes:has(.notes-guides) {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-}
-
 .note-card,
 .blog-message {
   border-top: 1px solid var(--line-strong);

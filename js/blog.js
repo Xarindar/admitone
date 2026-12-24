@@ -2,7 +2,6 @@
   const config = window.ADMIT_ONE_BLOG_CONFIG || {};
   const apiBaseUrl = String(config.apiBaseUrl || "").replace(/\/+$/, "");
   const publishableKey = String(config.publishableKey || "").trim();
-  const homeGrid = document.querySelector("[data-blog-grid]");
   const library = document.querySelector("[data-blog-library]");
   const libraryGrid = document.querySelector("[data-blog-library-grid]");
   const story = document.querySelector("[data-blog-post]");
@@ -96,20 +95,6 @@
     return panel;
   }
 
-  async function loadHomePosts() {
-    if (!homeGrid) return;
-    try {
-      const { posts = [] } = await requestBlog();
-      if (!posts.length) return;
-      homeGrid.replaceChildren(...posts.slice(0, 3).map((post) => makePostCard(post)));
-      homeGrid.closest(".notes").querySelector("[data-all-notes]").hidden = false;
-      homeGrid.dataset.blogState = "ready";
-    } catch (error) {
-      console.warn("[admit-one-blog]", error);
-      homeGrid.dataset.blogState = "fallback";
-    }
-  }
-
   async function loadLibrary() {
     if (!library || !libraryGrid || requestedSlug) return;
     try {
@@ -181,7 +166,6 @@
     }
   }
 
-  void loadHomePosts();
   void loadLibrary();
   void loadStory();
 })();

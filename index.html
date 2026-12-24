@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="css/header.css?v=round-start" />
     <link rel="preload" href="assets/marquee/oswald-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/hero.css?v=jazzr-wordmark" />
-    <link rel="stylesheet" href="css/content.css?v=ticket-controls" />
+    <link rel="stylesheet" href="css/content.css?v=showrunner-tour" />
     <link rel="stylesheet" href="css/blog.css?v=ticket-controls" />
     <link rel="stylesheet" href="css/work-showcase.css?v=jazzr-mobile-layout" />
     <link rel="stylesheet" href="css/pricing.css?v=studio-depth-2" />
@@ -59,7 +59,7 @@
                   <a href="#work">Work</a>
                   <a href="#showrunner">Showrunner</a>
                   <a href="#pricing">Pricing</a>
-                  <a href="#notes">Notes</a>
+                  <a href="blog.html">Notes</a>
                   <a href="resources.html">Help</a>
                 </div>
                 <a class="button button-gold button-compact nav-cta" href="#contact">Start</a>
@@ -243,22 +243,29 @@
         </div>
       </section>
 
-      <section class="section showrunner" id="showrunner">
-        <div class="showrunner-grid">
-          <div class="showrunner-copy">
-            <h2>Run your site with Showrunner</h2>
-            <ul class="showrunner-points">
-              <li>Edit your header, copy, and calls to action</li>
-              <li>Add, reorder, and hide testimonials and services</li>
-              <li>Swap photos and gallery images anytime</li>
-              <li>Turn on booking and take payments online</li>
-            </ul>
-            <a href="#contact" class="button">Ask about Showrunner</a>
-          </div>
-          <figure class="showrunner-shot">
-            <img src="assets/showrunner/dashboard.jpg" alt="The Showrunner admin dashboard: a sidebar with Content, Appointments, Services, Media, Testimonials, and Payments, plus a getting-started checklist for setting up a booking site." />
-            <figcaption>The Showrunner dashboard for a booking site.</figcaption>
-          </figure>
+      <section class="section showrunner" id="showrunner" aria-labelledby="showrunner-title">
+        <div class="showrunner-intro">
+          <h2 id="showrunner-title">Your business, your show to run</h2>
+          <p>Manage appointments, configure your products and services, and send private galleries to clients to pick their faves. Want to take a peek backstage? Watch the 30-second tour video!</p>
+        </div>
+
+        <div class="showrunner-player">
+          <video
+            class="showrunner-tour"
+            controls
+            playsinline
+            preload="none"
+            width="1600"
+            height="1000"
+            poster="assets/showrunner/showrunner-poster.jpg"
+            src="assets/showrunner/showrunner.mp4"
+            aria-label="Showrunner product tour, 32 seconds"
+          >
+            <a href="assets/showrunner/showrunner.mp4">Watch the Showrunner tour</a>
+          </video>
+          <button class="tour-play" type="button" hidden>
+            <span><span aria-hidden="true">&#9654;</span> Play tour</span>
+          </button>
         </div>
       </section>
 
@@ -344,20 +351,6 @@
               </div>
             </div>
           </article>
-        </div>
-      </section>
-
-      <section class="section notes" id="notes">
-        <div class="section-heading">
-          <h2>Studio notes</h2>
-          <a class="button button-compact" href="blog.html" data-all-notes hidden>All notes</a>
-        </div>
-        <div class="notes-grid" data-blog-grid aria-live="polite">
-          <nav class="notes-guides" aria-label="Launch guides">
-            <a class="button button-light" href="github-setup-guide.html">Set up GitHub</a>
-            <a class="button button-light" href="railway-setup-guide.html">Set up Railway</a>
-            <a class="button button-light" href="domain-handoff-guide.html">Hand off your domain</a>
-          </nav>
         </div>
       </section>
 
@@ -579,8 +572,7 @@
       </article>
     </template>
 
-    <script src="js/blog-config.js"></script>
-    <script src="js/blog.js?v=ticket-controls"></script>
+    <script src="js/showrunner-tour.js"></script>
     <script src="js/marquee.js"></script>
     <script src="js/main.js?v=jazzr-ui3"></script>
   </body>

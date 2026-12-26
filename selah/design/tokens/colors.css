@@ -1,0 +1,65 @@
+/* Selah Spa & Wellness color tokens and site colors verified on 2026-12-22. */
+:root {
+  /* Homepage cover artwork. Values sampled from fully opaque pixels in the original PNG.
+     https://static.glossgenius.com/public/salon/4d8aa120619fb925a0a094f9bc080c063b7efde3/website_cover_image/4b2e4c2fa3e9a5031b3643ed19af393d.png */
+  --selah-cover-background: #636A46;
+  --selah-cover-wordmark: #231F20;
+  --selah-cover-olive-branch: #000000;
+
+  /* Selah's custom GlossGenius accent settings.
+     https://selahspaandwellness.glossgenius.com/ */
+  --selah-accent-start: #134032;
+  --selah-accent-end: #01865D;
+  --selah-accent-gradient: linear-gradient(to right, var(--selah-accent-start) 0%, var(--selah-accent-end) 100%);
+
+  /* Current GlossGenius Classic Dark theme colors. */
+  --glossgenius-accent-secondary: #5A5E6D;
+  --glossgenius-accent-tertiary: #727587;
+  --glossgenius-text-primary: #FFFFFF;
+  --glossgenius-text-secondary: #000000;
+  --glossgenius-text-tertiary: #9295A5;
+  --glossgenius-text-active: var(--glossgenius-text-primary);
+  --glossgenius-text-error: #FF5454;
+  --glossgenius-background-primary: #2C2E32;
+  --glossgenius-background-secondary: #1B1D21;
+  --glossgenius-background-tertiary: #21242A;
+  --glossgenius-background-active: var(--glossgenius-background-tertiary);
+  --glossgenius-background-error: var(--glossgenius-background-tertiary);
+  --glossgenius-footer-background: #151619;
+
+  /* Rebuild palette. Olive tints for surfaces and charcoal for text. */
+  --selah-page-background: #F6F6F4;
+  --selah-surface: var(--glossgenius-text-primary);
+  --selah-surface-subtle: #ECEDE9;
+  --selah-surface-inverse: var(--selah-cover-background);
+  --selah-text: var(--selah-cover-wordmark);
+  --selah-text-muted: var(--selah-cover-background);
+  --selah-text-inverse: var(--selah-surface);
+  --selah-divider: #D5D7CD;
+  --selah-control-border: #7D8265;
+
+  /* Use solid surfaces throughout. The original gradient above is a source reference only. */
+  --selah-action: var(--selah-cover-background);
+  --selah-action-hover: #505638;
+  --selah-action-active: #40452D;
+  --selah-action-text: var(--selah-text-inverse);
+  --selah-disabled-background: var(--selah-surface-subtle);
+  --selah-disabled-text: var(--selah-text-muted);
+  --selah-link: var(--selah-action);
+  --selah-link-hover: var(--selah-action-hover);
+  --selah-focus-ring: var(--selah-accent-end);
+  /* On olive, pair the inverse ring with an outline offset. */
+  --selah-focus-ring-inverse: var(--selah-text-inverse);
+  --selah-selection-background: #E0E3D2;
+  --selah-selection-text: var(--selah-action-active);
+
+  /* Status pairs. Green, red and slate draw from the current site. Amber is a rebuild addition. */
+  --selah-success-background: #E6F3EF;
+  --selah-success-text: var(--selah-accent-start);
+  --selah-warning-background: #F5EEE4;
+  --selah-warning-text: #6A4A1E;
+  --selah-error-background: #FFEAEA;
+  --selah-error-text: #933A3B;
+  --selah-info-background: #EEEEF1;
+  --selah-info-text: #484B57;
+}

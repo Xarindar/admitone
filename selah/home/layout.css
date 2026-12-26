@@ -1,0 +1,53 @@
+body, h1, h2, p, dd { margin: 0; }
+html { scroll-padding-top: 7rem; }
+body.selah { background: var(--selah-page-background); }
+main { background: var(--selah-page-background); }
+.skip { position: absolute; top: -10rem; background: white; padding: 1rem; z-index: 2; }
+.skip:focus { top: 0; }
+nav, footer div, dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.masthead {
+  top: max(1.25rem, env(safe-area-inset-top));
+  padding: .5rem 1rem .5rem 2rem;
+  background: var(--selah-page-background);
+}
+.masthead .logo {
+  padding: 0 .75rem;
+}
+.masthead .logo img { width: 3.5rem; }
+.masthead .selah-button { text-decoration: none; }
+nav { gap: clamp(1.5rem, 3vw, 3.5rem); }
+nav a { text-decoration: none; padding-block: .75rem; color: var(--selah-text); font-size: 1rem; }
+nav a:hover { text-decoration: underline; }
+.selah-button { gap: 1rem; font-size: .95rem; }
+.selah-button span { font: 1.25rem/1 system-ui; }
+h2 { font: var(--selah-heading); color: var(--selah-action); letter-spacing: var(--selah-tracking); }
+.block { padding-block: var(--selah-section); }
+.story a { font: var(--selah-label); }
+.split { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--selah-section); align-items: center; }
+.feature { width: 100%; aspect-ratio: 1.13; object-fit: cover; border-radius: var(--selah-radius-media); }
+
+.menu h2 { margin-bottom: var(--selah-space-6); }
+.menu .selah-button { margin-top: var(--selah-space-8); }
+.price { font: var(--selah-label); color: var(--selah-text-muted); line-height: 1.65; }
+.story { background: var(--selah-surface-subtle); }
+.story .selah-portrait { rotate: var(--selah-portrait-tilt); }
+.story p, #visit p { margin-block: var(--selah-space-5); max-width: 47ch; }
+address { font-style: normal; margin-top: var(--selah-space-6); }
+dl div { padding-block: .65rem; gap: .75rem; border-block-end: var(--selah-rule); flex-wrap: wrap; }
+footer div { padding-block: 3rem; gap: 1.5rem; flex-wrap: wrap; font: var(--selah-caption); }
+footer span { font: var(--selah-title); margin-right: auto; }
+@media (max-width: 48rem) {
+  .split { grid-template-columns: 1fr; gap: 2rem; }
+  .masthead { position: relative; top: .875rem; padding: .5rem 1rem; border-radius: var(--selah-radius-media); }
+  .masthead .logo img { width: 3rem; }
+  .masthead .selah-button { padding: .6rem 1rem; font: var(--selah-caption); }
+  nav { width: 100%; order: 3; justify-content: space-evenly; gap: .5rem; }
+  .masthead nav a { font: var(--selah-caption); }
+  .selah-portrait { max-width: 17rem; }
+  .feature { aspect-ratio: 1.5; }
+  footer span { width: 100%; }
+}

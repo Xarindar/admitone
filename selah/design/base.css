@@ -1,0 +1,30 @@
+.selah {
+  color: var(--selah-text);
+  background: var(--selah-page-background);
+  font: var(--selah-body);
+  overflow-wrap: anywhere;
+}
+.selah *, .selah *::before, .selah *::after { box-sizing: border-box; }
+.selah ::selection { background: var(--selah-selection-background); color: var(--selah-selection-text); }
+.selah :focus-visible { outline: var(--selah-ring); outline-offset: 3px; }
+.selah :where(a) { color: var(--selah-link); text-underline-offset: .2em; }
+.selah :where(a:hover) { color: var(--selah-link-hover); }
+.selah-inverse {
+  background: var(--selah-surface-inverse);
+  color: var(--selah-text-inverse);
+  --selah-ring: 3px solid var(--selah-focus-ring-inverse);
+  --selah-link: var(--selah-text-inverse);
+  --selah-link-hover: var(--selah-surface-subtle);
+}
+.selah-wrap {
+  width: min(var(--selah-width), 100% - 2 * var(--selah-gutter));
+  margin-inline: auto;
+}
+.selah-portrait {
+  width: min(76%, 24rem);
+  aspect-ratio: var(--selah-portrait-ratio);
+  border-radius: var(--selah-radius-pill);
+  object-fit: cover;
+  justify-self: center;
+  rotate: calc(-1 * var(--selah-portrait-tilt));
+}

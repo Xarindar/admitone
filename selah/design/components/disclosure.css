@@ -1,0 +1,15 @@
+.selah-disclosure { border-bottom: var(--selah-rule); }
+.selah-disclosure summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--selah-space-4);
+  padding-block: var(--selah-space-5);
+  font: var(--selah-title);
+  cursor: pointer;
+  list-style: none;
+}
+.selah-disclosure summary::-webkit-details-marker { display: none; }
+.selah-disclosure summary::after { content: "+"; font: var(--selah-title); }
+.selah-disclosure[open] summary::after { content: "\2212"; }
+.selah-disclosure > p { margin: 0 0 var(--selah-space-6); max-width: var(--selah-measure); }

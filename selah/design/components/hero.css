@@ -1,0 +1,28 @@
+.selah-hero {
+  text-align: center;
+  margin-top: -3.75rem;
+  padding: clamp(9rem, 14vw, 13rem) var(--selah-gutter) var(--selah-section);
+  display: grid;
+  grid-template-columns: 1fr 2.2fr 1fr;
+  align-items: center;
+  gap: var(--selah-gap);
+}
+.selah-hero img {
+  width: 100%;
+  max-width: 21rem;
+  aspect-ratio: var(--selah-portrait-ratio);
+  object-fit: cover;
+  border-radius: var(--selah-radius-pill);
+  background: var(--selah-cover-background);
+}
+.selah-hero .left { rotate: calc(-1 * var(--selah-portrait-tilt)); justify-self: end; }
+.selah-hero .right { rotate: var(--selah-portrait-tilt); }
+@media (prefers-reduced-motion: no-preference) {
+  .selah-hero > div { animation: arrive var(--selah-enter) var(--selah-ease); }
+  @keyframes arrive { from { opacity: 0; transform: translateY(.75rem); } }
+}
+@media (max-width: 48rem) {
+  .selah-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; padding-top: 8rem; }
+  .selah-hero > div { grid-column: 1 / -1; grid-row: 1; }
+  .selah-hero img { width: 80%; max-width: 11rem; }
+}

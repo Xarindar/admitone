@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 142" fill="#1a1710">
+  <defs>
+    <pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path d="M0 0V3" stroke="#1a1710" stroke-width="1.4"/>
+    </pattern>
+    <g id="reel">
+      <circle r="29"/>
+      <circle r="25" fill="#dfad43"/>
+      <circle r="22" fill="none" stroke="#1a1710"/>
+      <circle r="4"/>
+      <circle cy="-13" r="6.5"/>
+      <circle cy="-13" r="6.5" transform="rotate(72)"/>
+      <circle cy="-13" r="6.5" transform="rotate(144)"/>
+      <circle cy="-13" r="6.5" transform="rotate(216)"/>
+      <circle cy="-13" r="6.5" transform="rotate(288)"/>
+    </g>
+  </defs>
+  <path fill="#dfad43" d="M135 76 194 37v83l-59-33z"/>
+  <path fill="url(#hatch)" d="M135 82 194 103v17l-59-33z"/>
+  <path d="M57 97h31l-5 15 28 24H99l-25-20-2 20h-8l-1-20-25 20H26l32-28z"/>
+  <path d="M102 68h21v25h-21zm23-5h12v35h-12z"/>
+  <rect x="23" y="51" width="87" height="54" rx="6"/>
+  <rect x="29" y="57" width="75" height="41" rx="3" fill="#fbf7ee"/>
+  <path fill="url(#hatch)" d="M29 88h75v10H29z"/>
+  <path d="M35 64h18v3H35zm0 6h18v3H35zm0 6h18v3H35z"/>
+  <circle cx="83" cy="72" r="10"/>
+  <circle cx="83" cy="72" r="6" fill="#dfad43"/>
+  <use href="#reel" x="38" y="34"/>
+  <use href="#reel" x="98" y="34"/>
+  <path d="M161 58l3 9 9 3-9 3-3 9-3-9-9-3 9-3zm20 16 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+</svg>

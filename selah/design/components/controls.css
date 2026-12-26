@@ -1,0 +1,47 @@
+.selah-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--selah-space-2);
+  min-height: var(--selah-control);
+  min-width: var(--selah-target);
+  padding: var(--selah-space-3) var(--selah-space-6);
+  border: 1px solid transparent;
+  border-radius: var(--selah-radius-pill);
+  background: var(--selah-action);
+  color: var(--selah-action-text);
+  font: var(--selah-label);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--selah-fast) var(--selah-ease);
+}
+.selah-button:hover { background: var(--selah-action-hover); }
+.selah-button:active { background: var(--selah-action-active); }
+.selah-button.light {
+  --selah-action: var(--selah-surface);
+  --selah-action-text: var(--selah-cover-background);
+  --selah-action-hover: var(--selah-surface-subtle);
+  --selah-action-active: var(--selah-selection-background);
+}
+.selah-button:disabled, .selah-field:disabled {
+  color: var(--selah-disabled-text);
+  background: var(--selah-disabled-background);
+  cursor: not-allowed;
+}
+.selah-field {
+  width: 100%;
+  min-height: var(--selah-control);
+  padding: var(--selah-space-2) var(--selah-space-4);
+  border: 1px solid var(--selah-control-border);
+  border-radius: var(--selah-radius-field);
+  background: var(--selah-surface);
+  color: var(--selah-text);
+  font: var(--selah-body);
+}
+.selah-field[aria-invalid="true"] { border-color: var(--selah-error-text); }
+.selah-field::placeholder { color: var(--selah-text-muted); opacity: 1; }
+@media (forced-colors: active) {
+  .selah :focus-visible { outline-color: Highlight; }
+  .selah-button { border-color: ButtonText; }
+}

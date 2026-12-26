@@ -1,0 +1,11 @@
+:root {
+  --selah-font-display: Georgia, "Times New Roman", serif;
+  --selah-font-body: system-ui, sans-serif;
+  --selah-display: 400 clamp(2.5rem, 5.8vw, 5.5rem)/1.04 var(--selah-font-display);
+  --selah-heading: 400 clamp(2rem, 4vw, 3.75rem)/1.1 var(--selah-font-display);
+  --selah-title: 400 clamp(1.375rem, 2vw, 1.75rem)/1.25 var(--selah-font-display);
+  --selah-body: 400 1.0625rem/1.6 var(--selah-font-body);
+  --selah-label: 600 1rem/1.375 var(--selah-font-body);
+  --selah-caption: 400 .875rem/1.5 var(--selah-font-body);
+  --selah-tracking: -.035em;
+}

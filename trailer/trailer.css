@@ -1,0 +1,37 @@
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("../assets/logos/DMSerifDisplay-Regular.ttf");
+  font-display: swap;
+}
+
+body {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.25rem;
+  background: radial-gradient(ellipse at top, var(--paper), var(--paper-2));
+  text-align: center;
+}
+
+.brand { width: 9rem; margin: auto; }
+.projector { width: clamp(10rem, 32vh, 16rem); margin: 2rem auto 1.4rem; }
+h1 {
+  font: 400 clamp(2.65rem, 7vw, 5.2rem)/1 "DM Serif Display", Georgia, serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+p {
+  max-width: 27rem;
+  margin: 1.25rem auto 2rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+  text-wrap: pretty;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem 1.5rem;
+}
+.back { padding-block: .75rem; font-weight: 700; text-underline-offset: .25em; }

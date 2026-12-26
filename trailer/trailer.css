@@ -36,6 +36,16 @@ h1 {
 }
 .back { display: inline-block; padding-block: .75rem; font-weight: 700; text-underline-offset: .25em; }
 .contact-form { color: var(--warm); }
+.contact-form label:has(select) { grid-column: 1 / -1; }
+.contact-form select {
+  min-width: 0;
+  padding: 11px;
+  font: inherit;
+  color: var(--warm);
+  background: var(--black);
+  border: 1px solid #938671;
+  border-radius: 4px;
+}
 .contact-form h2 {
   grid-column: 1 / -1;
   margin: 0;

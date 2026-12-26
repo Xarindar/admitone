@@ -9,9 +9,9 @@
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/showtime.css?v=studio-depth-2">
-  <link rel="stylesheet" href="trailer.css?v=inquiry">
+  <link rel="stylesheet" href="trailer.css?v=direct">
   <script src="return.js?v=inquiry" defer></script>
-  <script src="../js/main.js?v=preview-inquiry" defer></script>
+  <script src="inquiry.js" defer></script>
 </head>
 <body>
   <main>
@@ -24,22 +24,34 @@
       <p>This link is part of the sneak peek. We’ll connect it to your business when we build the full site.</p>
       <a class="back" href="https://admitonedesign.com/">Visit Admit One</a>
     </div>
-    <form class="contact-form" action="mailto:hello@admitonedesign.com" method="post" enctype="text/plain" aria-labelledby="ticket">
+    <form class="contact-form" method="post" aria-labelledby="ticket"
+          data-publishable-key="pk_live_DtTaRgbQiq4SYAdpSZ97K9QqGuTsvMMV"
+          action="https://admin.admitonedesign.com/api/public/v1/forms/contact-inquiry/submissions">
       <h2 id="ticket">Get your ticket</h2>
       <label>
         Name
-        <input type="text" name="name" autocomplete="name" required>
+        <input type="text" name="name" autocomplete="name" maxlength="120" required>
       </label>
       <label>
         Email
         <input type="email" name="email" autocomplete="email" required>
       </label>
       <label>
-        About your project
-        <textarea name="message" rows="4" required></textarea>
+        What are you interested in?
+        <select name="interest" required>
+          <option value="">Choose an option</option>
+          <option>Consultation</option>
+          <option>Project quote</option>
+          <option>Event or class</option>
+          <option>Other</option>
+        </select>
       </label>
-      <button class="button button-gold" type="submit">Open email draft</button>
-      <p>Review and send your inquiry in your email app.</p>
+      <label>
+        About your project
+        <textarea name="message" rows="4" maxlength="1500" required></textarea>
+      </label>
+      <button class="button button-gold" type="submit" disabled>Send inquiry</button>
+      <p role="status" tabindex="-1"></p>
     </form>
   </main>
 </body>

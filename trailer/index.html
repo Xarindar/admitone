@@ -8,21 +8,39 @@
   <link rel="icon" href="../assets/logos/favicon.svg">
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="trailer.css">
-  <script src="return.js" defer></script>
+  <link rel="stylesheet" href="../css/showtime.css?v=studio-depth-2">
+  <link rel="stylesheet" href="trailer.css?v=inquiry">
+  <script src="return.js?v=inquiry" defer></script>
+  <script src="../js/main.js?v=preview-inquiry" defer></script>
 </head>
 <body>
   <main>
-    <a href="https://admitonedesign.com/">
-      <img class="brand" src="../assets/logos/logo-wordmark.svg" alt="Admit One Design">
-    </a>
-    <img class="projector" src="projector.svg" alt="">
-    <h1>That’s a wrap on the trailer.</h1>
-    <p>You’re watching a sneak peek. We’ll connect this link to your business when we build the full site.</p>
-    <div class="actions">
-      <a class="button button-red" href="https://admitonedesign.com/#contact">Get your ticket</a>
+    <div class="preview">
+      <a href="https://admitonedesign.com/">
+        <img class="brand" src="../assets/logos/logo-wordmark.svg" alt="Admit One Design">
+      </a>
+      <img class="projector" src="projector.svg" alt="">
+      <h1>That’s a wrap on the trailer.</h1>
+      <p>This link is part of the sneak peek. We’ll connect it to your business when we build the full site.</p>
       <a class="back" href="https://admitonedesign.com/">Visit Admit One</a>
     </div>
+    <form class="contact-form" action="mailto:hello@admitonedesign.com" method="post" enctype="text/plain" aria-labelledby="ticket">
+      <h2 id="ticket">Get your ticket</h2>
+      <label>
+        Name
+        <input type="text" name="name" autocomplete="name" required>
+      </label>
+      <label>
+        Email
+        <input type="email" name="email" autocomplete="email" required>
+      </label>
+      <label>
+        About your project
+        <textarea name="message" rows="4" required></textarea>
+      </label>
+      <button class="button button-gold" type="submit">Open email draft</button>
+      <p>Review and send your inquiry in your email app.</p>
+    </form>
   </main>
 </body>
 </html>

@@ -66,7 +66,7 @@ inquiry?.addEventListener("submit", (event) => {
   event.preventDefault();
   const form = new FormData(inquiry);
   const body = [form.get("message"), "", form.get("name"), form.get("email")].join("\r\n");
-  const selection = topic?.querySelector("span").textContent;
+  const selection = topic?.querySelector("span").textContent || inquiry.dataset.topic;
   const subject = selection ? `Website inquiry — ${selection}` : "Website inquiry";
   window.location.href = `${inquiry.action}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
